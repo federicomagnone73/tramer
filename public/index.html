@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChemLab Nomenclatura — 1000 Molecole (Ossidi, Perossidi, Idruri, Ossiacidi)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#090f1e',
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#1e3a8a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style id="custom-styles">
+    /* Stili personalizzati per animazioni, scrollbar e pedici chimici */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .chem-formula sub {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      bottom: -0.24em;
+      font-weight: 600;
+    }
+
+    .chem-formula sup {
+      font-size: 0.68em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      top: -0.45em;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.96); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-shake {
+      animation: shakeX 0.35s ease-in-out;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-100 text-slate-900 antialiased selection:bg-blue-800 selection:text-white">
+
+  <!-- NAVBAR FISSA -->
+  <header class="sticky top-0 z-50 bg-navy-900 text-white shadow-lg border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center shadow-md shadow-blue-950/50 shrink-0">
+            <svg class="w-6 h-6 text-navy-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-extrabold text-lg tracking-tight block leading-none">ChemLab <span class="text-cyan-400">1000</span></span>
+            <span class="text-[11px] text-slate-400 font-medium tracking-wide">Nomenclatura Chimica Inorganica</span>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-2" aria-label="Menu principale">
+          <button onclick="switchTab('play')" id="nav-play" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-blue-700 text-white shadow-sm flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg>
+            Gioca & Allenati
+          </button>
+          <button onclick="switchTab('archive')" id="nav-archive" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+            Archivio (1000 Molecole)
+          </button>
+          <button onclick="switchTab('export')" id="nav-export" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+            Scarica File (HTML/CSS/JS)
+          </button>
+        </nav>
+
+        <!-- Database Status Badge + Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center gap-2 bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-full text-xs font-medium text-emerald-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="header-db-count">1000 / 1000 Molecole</span>
+          </div>
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none" aria-label="Apri menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-800 border-t border-slate-700 px-4 pt-2 pb-4 space-y-1.5">
+      <button onclick="switchTab('play'); toggleMobileMenu()" id="m-nav-play" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold bg-blue-700 text-white">
+        Gioca & Allenati
+      </button>
+      <button onclick="switchTab('archive'); toggleMobileMenu()" id="m-nav-archive" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-700">
+        Archivio Completo (1000 Molecole)
+      </button>
+      <button onclick="switchTab('export'); toggleMobileMenu()" id="m-nav-export" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-700">
+        Scarica Codice (HTML / CSS / JS)
+      </button>
+    </div>
+  </header>
+
+  <!-- CONTENUTO PRINCIPALE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- SEZIONE 1: GIOCO & CONFIGURAZIONE                                     -->
+    <!-- ===================================================================== -->
+    <section id="tab-play" class="space-y-6">
+
+      <!-- Stato Database Verificato (4x250 = 1000) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Ossidi</p>
+            <p class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5"><span id="stat-count-Ossidi">250</span> <span class="text-xs font-normal text-slate-400">/ 250</span></p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Basici e Anidridi</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-mono font-bold text-sm border border-indigo-100">O²⁻</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-cyan-600">Perossidi</p>
+            <p class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5"><span id="stat-count-Perossidi">250</span> <span class="text-xs font-normal text-slate-400">/ 250</span></p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Ponte perossidico</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center font-mono font-bold text-sm border border-cyan-100">O₂²⁻</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Idruri</p>
+            <p class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5"><span id="stat-count-Idruri">250</span> <span class="text-xs font-normal text-slate-400">/ 250</span></p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Ionici, Covalenti, Idracidi</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-mono font-bold text-sm border border-emerald-100">H±¹</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-amber-600">Ossiacidi</p>
+            <p class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5"><span id="stat-count-Ossiacidi">250</span> <span class="text-xs font-normal text-slate-400">/ 250</span></p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Acidi ternari e poliacidi</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-mono font-bold text-sm border border-amber-100">HₓEOᵧ</div>
+        </div>
+      </div>
+
+      <!-- SCHERMATA DI CONFIGURAZIONE PARTITA -->
+      <div id="setup-panel" class="bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 sm:p-8 animate-pop">
+        <div class="max-w-3xl mx-auto space-y-7">
+          <div class="text-center space-y-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200">
+              Laboratorio Interattivo di Nomenclatura
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">Configura la tua sessione di gioco</h1>
+            <p class="text-sm sm:text-base text-slate-600">Scegli se partire dalla formula o dal nome, seleziona le classi chimiche e metti alla prova la tua preparazione.</p>
+          </div>
+
+          <!-- 1. Direzione del Quiz -->
+          <div class="space-y-2.5">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">1. Direzione della Domanda</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button type="button" onclick="setDirection('formulaToName')" id="dir-formulaToName" class="dir-card text-left p-4 rounded-2xl border-2 border-blue-700 bg-blue-50/60 transition-all">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-bold text-navy-900 text-sm">Formula → Nome</span>
+                  <span class="w-5 h-5 rounded-full bg-blue-700 text-white flex items-center justify-center text-xs">✓</span>
+                </div>
+                <p class="text-xs text-slate-600">Ti diamo <span class="font-mono font-semibold text-blue-800">H₂SO₄</span> e tu indovini il nome chimico.</p>
+              </button>
+
+              <button type="button" onclick="setDirection('nameToFormula')" id="dir-nameToFormula" class="dir-card text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white transition-all">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-bold text-navy-900 text-sm">Nome → Formula</span>
+                  <span class="w-5 h-5 rounded-full border border-slate-300 text-transparent flex items-center justify-center text-xs">✓</span>
+                </div>
+                <p class="text-xs text-slate-600">Ti diamo il nome e tu trovi la formula esatta.</p>
+              </button>
+
+              <button type="button" onclick="setDirection('mixed')" id="dir-mixed" class="dir-card text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white transition-all">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-bold text-navy-900 text-sm">Modalità Mista</span>
+                  <span class="w-5 h-5 rounded-full border border-slate-300 text-transparent flex items-center justify-center text-xs">✓</span>
+                </div>
+                <p class="text-xs text-slate-600">Alterna casualmente Formula → Nome e Nome → Formula.</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Modalità di Risposta -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-2.5">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">2. Tipologia di Risposta</label>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="setAnswerMode('multiple')" id="mode-multiple" class="p-3.5 rounded-2xl border-2 border-blue-700 bg-blue-50/60 text-left transition-all">
+                  <div class="font-bold text-sm text-navy-900">Scelta Multipla</div>
+                  <div class="text-[11px] text-slate-600 mt-0.5">4 opzioni mirate</div>
+                </button>
+                <button type="button" onclick="setAnswerMode('input')" id="mode-input" class="p-3.5 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white text-left transition-all">
+                  <div class="font-bold text-sm text-navy-900">Scrittura Libera</div>
+                  <div class="text-[11px] text-slate-600 mt-0.5">Digita formula o nome</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">3. Numero di Domande</label>
+              <div class="grid grid-cols-4 gap-2">
+                <button type="button" onclick="setQuestionCount(10)" id="qcount-10" class="qcount-btn py-3.5 rounded-2xl border-2 border-slate-200 font-bold text-sm text-slate-700 hover:border-slate-300">10</button>
+                <button type="button" onclick="setQuestionCount(20)" id="qcount-20" class="qcount-btn py-3.5 rounded-2xl border-2 border-blue-700 bg-blue-50/60 font-bold text-sm text-blue-900">20</button>
+                <button type="button" onclick="setQuestionCount(50)" id="qcount-50" class="qcount-btn py-3.5 rounded-2xl border-2 border-slate-200 font-bold text-sm text-slate-700 hover:border-slate-300">50</button>
+                <button type="button" onclick="setQuestionCount(100)" id="qcount-100" class="qcount-btn py-3.5 rounded-2xl border-2 border-slate-200 font-bold text-sm text-slate-700 hover:border-slate-300">100</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Selezione Classi Chimiche -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="text-xs font-bold uppercase tracking-wider text-slate-500">4. Classi Chimiche Incluse (<span id="active-pool-count" class="text-blue-700">1000</span> molecole attive)</label>
+              <button type="button" onclick="toggleAllClasses()" class="text-xs font-semibold text-blue-700 hover:text-blue-900 underline underline-offset-2">
+                Seleziona / Deseleziona tutte
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <button type="button" onclick="toggleClassFilter('Ossidi')" id="filter-Ossidi" class="class-pill flex items-center justify-between p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 text-indigo-950 font-semibold text-sm transition-all">
+                <span>Ossidi</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-indigo-600 text-white font-mono">250</span>
+              </button>
+              <button type="button" onclick="toggleClassFilter('Perossidi')" id="filter-Perossidi" class="class-pill flex items-center justify-between p-3.5 rounded-2xl border-2 border-cyan-600 bg-cyan-50/70 text-cyan-950 font-semibold text-sm transition-all">
+                <span>Perossidi</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-cyan-600 text-white font-mono">250</span>
+              </button>
+              <button type="button" onclick="toggleClassFilter('Idruri')" id="filter-Idruri" class="class-pill flex items-center justify-between p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50/70 text-emerald-950 font-semibold text-sm transition-all">
+                <span>Idruri</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-600 text-white font-mono">250</span>
+              </button>
+              <button type="button" onclick="toggleClassFilter('Ossiacidi')" id="filter-Ossiacidi" class="class-pill flex items-center justify-between p-3.5 rounded-2xl border-2 border-amber-600 bg-amber-50/70 text-amber-950 font-semibold text-sm transition-all">
+                <span>Ossiacidi</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-amber-600 text-white font-mono">250</span>
+              </button>
+            </div>
+            <p id="filter-warning" class="hidden text-xs font-medium text-rose-600">Seleziona almeno una classe chimica per avviare la partita.</p>
+          </div>
+
+          <!-- Pulsante Avvia -->
+          <div class="pt-2">
+            <button type="button" onclick="startGame()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-navy-900 via-blue-900 to-blue-800 hover:from-blue-900 hover:to-blue-700 text-white font-bold text-base sm:text-lg shadow-lg shadow-blue-900/20 transition-all transform active:scale-[0.99] flex items-center justify-center gap-3">
+              <span>Inizia la Sfida Chimica</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCHERMATA DI GIOCO ATTIVO -->
+      <div id="game-panel" class="hidden space-y-5 animate-pop">
+        <!-- Barra Statistiche Live -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button onclick="quitGame()" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 transition">
+              ← Configurazione
+            </button>
+            <div>
+              <span class="text-xs font-semibold text-slate-400 uppercase">Domanda</span>
+              <p class="text-base font-extrabold text-navy-900"><span id="q-current">1</span> <span class="text-slate-400 font-medium">/ <span id="q-total">20</span></span></p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 sm:gap-6">
+            <div class="text-center">
+              <span class="text-[11px] font-semibold text-slate-400 uppercase block">Punteggio</span>
+              <span id="live-score" class="text-base sm:text-lg font-extrabold text-blue-700">0</span>
+            </div>
+            <div class="text-center">
+              <span class="text-[11px] font-semibold text-slate-400 uppercase block">Serie (Streak)</span>
+              <span id="live-streak" class="text-base sm:text-lg font-extrabold text-amber-600">0 🔥</span>
+            </div>
+            <div class="text-center">
+              <span class="text-[11px] font-semibold text-slate-400 uppercase block">Precisione</span>
+              <span id="live-accuracy" class="text-base sm:text-lg font-extrabold text-emerald-600">100%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra di avanzamento -->
+        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-cyan-500 transition-all duration-300" style="width: 5%"></div>
+        </div>
+
+        <!-- Card della Domanda -->
+        <div id="question-card" class="bg-white rounded-3xl shadow-md border border-slate-200/90 p-6 sm:p-10 max-w-3xl mx-auto space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="q-class-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-800">
+              Ossidi
+            </span>
+            <span id="q-direction-badge" class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+              Formula → Nome
+            </span>
+          </div>
+
+          <!-- Prompt Centrale -->
+          <div class="text-center py-4 sm:py-6 px-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+            <p id="q-instruction" class="text-xs sm:text-sm font-medium text-slate-500">Qual è il nome chimico di questo composto?</p>
+            <div id="q-prompt" class="text-3xl sm:text-5xl font-extrabold text-navy-900 tracking-tight break-words py-2">
+              H<sub>2</sub>SO<sub>4</sub>
+            </div>
+            <p id="q-subhint" class="text-xs text-slate-400"></p>
+          </div>
+
+          <!-- Area Risposta: Scelta Multipla -->
+          <div id="multiple-choice-area" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Opzioni generate dinamicamente -->
+          </div>
+
+          <!-- Area Risposta: Scrittura Libera -->
+          <div id="text-input-area" class="hidden space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input type="text" id="user-text-answer" autocomplete="off" placeholder="Scrivi qui la risposta (es. acido solforico oppure H2SO4)..."
+                class="flex-1 px-4 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-blue-700 focus:outline-none text-base font-medium text-navy-900 bg-white" />
+              <button type="button" id="submit-text-btn" onclick="submitTextAnswer()"
+                class="px-6 py-3.5 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm sm:text-base transition shadow-sm">
+                Verifica
+              </button>
+            </div>
+            <p class="text-xs text-slate-500">Suggerimento: puoi scrivere sia la nomenclatura <strong>tradizionale</strong> che <strong>IUPAC/Stock</strong> (senza preoccuparti di maiuscole o accenti), oppure la formula semplice come <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono">Fe2O3</code>.</p>
+          </div>
+
+          <!-- Box Feedback Spiegazione -->
+          <div id="feedback-box" class="hidden rounded-2xl p-5 border space-y-3 animate-pop">
+            <div class="flex items-start gap-3">
+              <div id="feedback-icon" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-bold text-white text-sm mt-0.5">✓</div>
+              <div class="space-y-1 flex-1">
+                <h3 id="feedback-title" class="font-extrabold text-base">Risposta corretta!</h3>
+                <div id="feedback-details" class="text-sm text-slate-700 space-y-1"></div>
+              </div>
+            </div>
+            <div class="pt-2 flex justify-end">
+              <button type="button" id="next-question-btn" onclick="nextQuestion()" class="px-6 py-3 rounded-xl bg-navy-900 hover:bg-blue-800 text-white font-bold text-sm transition flex items-center gap-2">
+                <span>Prossima Domanda</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCHERMATA RIEPILOGO FINALE -->
+      <div id="summary-panel" class="hidden bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-10 max-w-3xl mx-auto space-y-6 animate-pop">
+        <div class="text-center space-y-2">
+          <div class="w-16 h-16 rounded-2xl bg-blue-50 text-blue-700 mx-auto flex items-center justify-center text-3xl shadow-inner border border-blue-100">🏆</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Sessione Completata!</h2>
+          <p id="summary-subtitle" class="text-slate-600 text-sm sm:text-base">Ecco il resoconto delle tue prestazioni chimiche.</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+            <span class="text-xs font-semibold text-slate-500 uppercase">Punteggio</span>
+            <p id="sum-score" class="text-2xl font-extrabold text-blue-700 mt-1">0</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+            <span class="text-xs font-semibold text-slate-500 uppercase">Corrette</span>
+            <p id="sum-correct" class="text-2xl font-extrabold text-emerald-600 mt-1">0 / 20</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+            <span class="text-xs font-semibold text-slate-500 uppercase">Precisione</span>
+            <p id="sum-accuracy" class="text-2xl font-extrabold text-navy-900 mt-1">0%</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+            <span class="text-xs font-semibold text-slate-500 uppercase">Miglior Serie</span>
+            <p id="sum-streak" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Revisione errori o risposte della partita -->
+        <div class="space-y-2">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Dettaglio Domande della Sessione</h3>
+          <div id="summary-history" class="max-h-72 overflow-y-auto space-y-2 pr-1"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <button onclick="startGame()" class="flex-1 py-3.5 px-5 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm sm:text-base transition">
+            Gioca un'altra partita
+          </button>
+          <button onclick="quitGame()" class="py-3.5 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm sm:text-base transition">
+            Cambia Impostazioni
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEZIONE 2: ARCHIVIO 1000 MOLECOLE                                     -->
+    <!-- ===================================================================== -->
+    <section id="tab-archive" class="hidden space-y-5 animate-pop">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-navy-900">Archivio Completo: 1000 Molecole</h2>
+            <p class="text-sm text-slate-600">Esplora tutte le 250 molecole di ciascuna classe con formula, nomenclatura tradizionale, IUPAC/Stock e note sugli stati di ossidazione.</p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-50 text-blue-900 text-xs font-bold border border-blue-200 self-start">
+            Totale Database: <span id="archive-total-badge">1000</span> voci uniche
+          </div>
+        </div>
+
+        <!-- Filtri Archivio -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-5 relative">
+            <input type="text" id="archive-search" oninput="renderArchive()" placeholder="Cerca per formula (es. H2SO4), nome tradizionale o IUPAC..."
+              class="w-full pl-10 pr-4 py-3 rounded-2xl border border-slate-300 focus:border-blue-700 focus:outline-none text-sm" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+          </div>
+          <div class="md:col-span-7 flex flex-wrap gap-2">
+            <button onclick="setArchiveClass('Tutte')" id="arch-btn-Tutte" class="arch-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-navy-900 text-white">Tutte (1000)</button>
+            <button onclick="setArchiveClass('Ossidi')" id="arch-btn-Ossidi" class="arch-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Ossidi (250)</button>
+            <button onclick="setArchiveClass('Perossidi')" id="arch-btn-Perossidi" class="arch-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Perossidi (250)</button>
+            <button onclick="setArchiveClass('Idruri')" id="arch-btn-Idruri" class="arch-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Idruri (250)</button>
+            <button onclick="setArchiveClass('Ossiacidi')" id="arch-btn-Ossiacidi" class="arch-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Ossiacidi (250)</button>
+          </div>
+        </div>
+
+        <div class="text-xs font-medium text-slate-500">
+          Visualizzate <span id="archive-showing-count" class="font-bold text-slate-800">0</span> molecole.
+        </div>
+
+        <!-- Tabella Responsive -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3.5 px-4">#</th>
+                <th class="py-3.5 px-4">Classe</th>
+                <th class="py-3.5 px-4">Formula</th>
+                <th class="py-3.5 px-4">Nomenclatura Tradizionale</th>
+                <th class="py-3.5 px-4">Nomenclatura IUPAC / Stock</th>
+                <th class="py-3.5 px-4">Note / Stati di Ossidazione</th>
+              </tr>
+            </thead>
+            <tbody id="archive-tbody" class="divide-y divide-slate-100 text-sm">
+              <!-- Righe generate in JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Paginazione Archivio -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button onclick="changeArchivePage(-1)" id="arch-prev-btn" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40">
+            ← Precedente
+          </button>
+          <span id="arch-page-info" class="text-xs font-semibold text-slate-600">Pagina 1 di 20</span>
+          <button onclick="changeArchivePage(1)" id="arch-next-btn" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40">
+            Successiva →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEZIONE 3: SCARICA FILE SEPARATI (HTML / CSS / JS)                    -->
+    <!-- ===================================================================== -->
+    <section id="tab-export" class="hidden space-y-5 animate-pop">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 max-w-3xl mx-auto space-y-6">
+        <div class="space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Esportazione Sorgenti</span>
+          <h2 class="text-2xl font-extrabold text-navy-900">Scarica i file HTML, CSS e JavaScript</h2>
+          <p class="text-sm text-slate-600">Se desideri salvare il progetto sul tuo computer o modificarlo localmente in tre file separati (<code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">index.html</code>, <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">style.css</code>, <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">app.js</code>) oppure come singolo file autonomo, usa i pulsanti qui sotto.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-xs font-mono font-bold text-orange-600">HTML5</span>
+              <h3 class="font-bold text-navy-900 text-base mt-1">index.html</h3>
+              <p class="text-xs text-slate-600 mt-1">Struttura semantica dell'interfaccia collegata a style.css e app.js.</p>
+            </div>
+            <button onclick="downloadSeparateFile('html')" class="w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-blue-800 text-white text-xs font-bold transition">
+              Scarica index.html
+            </button>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-xs font-mono font-bold text-blue-600">CSS3</span>
+              <h3 class="font-bold text-navy-900 text-base mt-1">style.css</h3>
+              <p class="text-xs text-slate-600 mt-1">Stili personalizzati, animazioni, pedici chimici e tema responsive.</p>
+            </div>
+            <button onclick="downloadSeparateFile('css')" class="w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-blue-800 text-white text-xs font-bold transition">
+              Scarica style.css
+            </button>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-xs font-mono font-bold text-amber-600">ES6+ JS</span>
+              <h3 class="font-bold text-navy-900 text-base mt-1">app.js</h3>
+              <p class="text-xs text-slate-600 mt-1">Database completo di 1000 molecole (250×4) e motore del quiz.</p>
+            </div>
+            <button onclick="downloadSeparateFile('js')" class="w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-blue-800 text-white text-xs font-bold transition">
+              Scarica app.js
+            </button>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-blue-50/80 border border-blue-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-xs text-blue-950">
+            <strong>Preferisci il file unico tutto-incluso?</strong> Scarica l'intera applicazione pronta all'uso con un solo clic.
+          </div>
+          <button onclick="downloadSeparateFile('bundle')" class="shrink-0 py-2.5 px-4 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition">
+            Scarica App Completa (.html)
+          </button>
+        </div>
+
+        <div id="download-toast" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold text-center">
+          File generato e download avviato!
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p><strong>ChemLab 1000</strong> — Nomenclatura Tradizionale e IUPAC/Stock (250 Ossidi, 250 Perossidi, 250 Idruri, 250 Ossiacidi).</p>
+      <p id="footer-integrity-check" class="font-mono text-emerald-700 font-semibold">Integrità DB: verificata</p>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- MOTORE JAVASCRIPT + DATABASE DI 1000 MOLECOLE (250 PER OGNI CLASSE)     -->
+  <!-- ======================================================================= -->
+  <script id="app-script">
+    /**
+     * Formatta una formula chimica grezza (es. "H2SO4", "Fe2(SO4)3", "CrO5")
+     * convertendo i numeri dopo simboli o parentesi chiuse in pedici HTML <sub>.
+     */
+    function formatFormulaHTML(raw) {
+      return raw.replace(/([A-Za-z\)])(\d+)/g, '$1<sub>$2</sub>');
+    }
+
+    /**
+     * Normalizza una stringa per il confronto flessibile nelle risposte scritte a mano
+     * (rimuove accenti, spazi multipli, punteggiatura non essenziale e converte in minuscolo).
+     */
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/['’\-]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function normalizeFormula(str) {
+      return str.replace(/\s+/g, '').trim();
+    }
+
+    /**
+     * Generatore e registro delle 1000 molecole (esattamente 250 per ciascuna delle 4 classi).
+     * Garantisce assenza di duplicati di formula all'interno della stessa classe.
+     */
+    const MOLECULE_DB = (function buildCompleteDatabase() {
+      const classes = {
+        Ossidi: [],
+        Perossidi: [],
+        Idruri: [],
+        Ossiacidi: []
+      };
+
+      const seen = {
+        Ossidi: new Set(),
+        Perossidi: new Set(),
+        Idruri: new Set(),
+        Ossiacidi: new Set()
+      };
+
+      function addMolecule(classe, formula, nomeTradizionale, nomeIUPAC, info) {
+        if (classes[classe].length >= 250) return false;
+        const cleanF = formula.trim();
+        if (seen[classe].has(cleanF)) return false;
+        seen[classe].add(cleanF);
+        classes[classe].push({
+          id: `${classe.slice(0, 3).toUpperCase()}-${String(classes[classe].length + 1).padStart(3, '0')}`,
+          classe,
+          formula: cleanF,
+          formulaHTML: formatFormulaHTML(cleanF),
+          nomeTradizionale,
+          nomeIUPAC,
+          info
+        });
+        return true;
+      }
+
+      const roman = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V', 6: 'VI', 7: 'VII', 8: 'VIII' };
+
+      function gcd(a, b) {
+        return b === 0 ? a : gcd(b, a % b);
+      }
+
+      // =========================================================================
+      // 1. OSSIDI (250 MOLECOLE: ossidi basici, ossidi acidi/anidridi, anfoteri)
+      // =========================================================================
+      const curatedOxides = [
+        ['Li2O', 'Ossido di litio', 'Ossido di dilitio', 'Ossido basico; Li (+1), O (-2)'],
+        ['Na2O', 'Ossido di sodio', 'Ossido di disodio', 'Ossido basico; Na (+1), O (-2)'],
+        ['K2O', 'Ossido di potassio', 'Ossido di dipotassio', 'Ossido basico; K (+1), O (-2)'],
+        ['Rb2O', 'Ossido di rubidio', 'Ossido di dirubidio', 'Ossido basico; Rb (+1), O (-2)'],
+        ['Cs2O', 'Ossido di cesio', 'Ossido di dicesio', 'Ossido basico; Cs (+1), O (-2)'],
+        ['Fr2O', 'Ossido di francio', 'Ossido di difrancio', 'Ossido basico; Fr (+1), O (-2)'],
+        ['BeO', 'Ossido di berillio', 'Monossido di berillio', 'Ossido anfotero; Be (+2), O (-2)'],
+        ['MgO', 'Ossido di magnesio', 'Monossido di magnesio', 'Ossido basico; Mg (+2), O (-2)'],
+        ['CaO', 'Ossido di calcio (calce viva)', 'Monossido di calcio', 'Ossido basico; Ca (+2), O (-2)'],
+        ['SrO', 'Ossido di stronzio', 'Monossido di stronzio', 'Ossido basico; Sr (+2), O (-2)'],
+        ['BaO', 'Ossido di bario', 'Monossido di bario', 'Ossido basico; Ba (+2), O (-2)'],
+        ['RaO', 'Ossido di radio', 'Monossido di radio', 'Ossido basico; Ra (+2), O (-2)'],
+        ['Al2O3', 'Ossido di alluminio (allumina)', 'Triossido di dialluminio', 'Ossido anfotero; Al (+3), O (-2)'],
+        ['Ga2O3', 'Ossido di gallio', 'Triossido di digallio', 'Ossido anfotero; Ga (+3), O (-2)'],
+        ['Ga2O', 'Ossido galloso', 'Monossido di digallio', 'Ossido basico; Ga (+1), O (-2)'],
+        ['In2O3', 'Ossido indico', 'Triossido di diindio', 'Ossido basico; In (+3), O (-2)'],
+        ['In2O', 'Ossido indioso', 'Monossido di diindio', 'Ossido basico; In (+1), O (-2)'],
+        ['Tl2O', 'Ossido talloso', 'Monossido di ditallio', 'Ossido basico; Tl (+1), O (-2)'],
+        ['Tl2O3', 'Ossido tallico', 'Triossido di ditallio', 'Ossido basico; Tl (+3), O (-2)'],
+        ['FeO', 'Ossido ferroso', 'Ossido di ferro(II)', 'Ossido basico; Fe (+2), O (-2)'],
+        ['Fe2O3', 'Ossido ferrico', 'Triossido di diferro / Ossido di ferro(III)', 'Ossido basico; Fe (+3), O (-2)'],
+        ['Fe3O4', 'Ossido ferroso-ferrico (magnetite)', 'Tetraossido di triferro', 'Ossido misto Fe(II)/Fe(III)'],
+        ['Cu2O', 'Ossido rameoso', 'Ossido di dirame / Ossido di rame(I)', 'Ossido basico; Cu (+1), O (-2)'],
+        ['CuO', 'Ossido rameico', 'Monossido di rame / Ossido di rame(II)', 'Ossido basico; Cu (+2), O (-2)'],
+        ['Ag2O', "Ossido d'argento", 'Ossido di diargento', 'Ossido basico; Ag (+1), O (-2)'],
+        ['AgO', 'Ossido di argento(I,III)', 'Monossido di argento', 'Ossido misto di argento'],
+        ['Au2O', 'Ossido auroso', 'Ossido di dioro / Ossido di oro(I)', 'Ossido basico; Au (+1), O (-2)'],
+        ['Au2O3', 'Ossido aurico', 'Triossido di dioro / Ossido di oro(III)', 'Ossido anfotero; Au (+3), O (-2)'],
+        ['ZnO', 'Ossido di zinco', 'Monossido di zinco', 'Ossido anfotero; Zn (+2), O (-2)'],
+        ['CdO', 'Ossido di cadmio', 'Monossido di cadmio', 'Ossido basico; Cd (+2), O (-2)'],
+        ['Hg2O', 'Ossido mercuroso', 'Ossido di dimercurio / Ossido di mercurio(I)', 'Ossido basico; Hg (+1), O (-2)'],
+        ['HgO', 'Ossido mercurico', 'Monossido di mercurio / Ossido di mercurio(II)', 'Ossido basico; Hg (+2), O (-2)'],
+        ['SnO', 'Ossido stannoso', 'Monossido di stagno / Ossido di stagno(II)', 'Ossido anfotero; Sn (+2), O (-2)'],
+        ['SnO2', 'Ossido stannico', 'Diossido di stagno / Ossido di stagno(IV)', 'Ossido anfotero; Sn (+4), O (-2)'],
+        ['PbO', 'Ossido piomboso', 'Monossido di piombo / Ossido di piombo(II)', 'Ossido anfotero; Pb (+2), O (-2)'],
+        ['PbO2', 'Ossido piombico', 'Diossido di piombo / Ossido di piombo(IV)', 'Ossido anfotero; Pb (+4), O (-2)'],
+        ['Pb3O4', 'Ossido salino di piombo (minio)', 'Tetraossido di tripiombo', 'Ossido misto Pb(II)/Pb(IV)'],
+        ['CrO', 'Ossido cromoso', 'Monossido di cromo / Ossido di cromo(II)', 'Ossido basico; Cr (+2), O (-2)'],
+        ['Cr2O3', 'Ossido cromico', 'Triossido di dicromo / Ossido di cromo(III)', 'Ossido anfotero; Cr (+3), O (-2)'],
+        ['CrO2', 'Diossido di cromo', 'Ossido di cromo(IV)', 'Ossido ferromagnetico; Cr (+4), O (-2)'],
+        ['CrO3', 'Anidride cromica', 'Triossido di cromo / Ossido di cromo(VI)', 'Ossido acido; Cr (+6), O (-2)'],
+        ['MnO', 'Ossido manganoso', 'Monossido di manganese / Ossido di manganese(II)', 'Ossido basico; Mn (+2), O (-2)'],
+        ['Mn2O3', 'Ossido manganico', 'Triossido di dimanganese / Ossido di manganese(III)', 'Ossido basico; Mn (+3), O (-2)'],
+        ['MnO2', 'Diossido di manganese (pirolusite)', 'Ossido di manganese(IV)', 'Ossido anfotero; Mn (+4), O (-2)'],
+        ['MnO3', 'Anidride manganica', 'Triossido di manganese / Ossido di manganese(VI)', 'Ossido acido; Mn (+6), O (-2)'],
+        ['Mn2O7', 'Anidride permanganica', 'Eptaossido di dimanganese / Ossido di manganese(VII)', 'Ossido acido; Mn (+7), O (-2)'],
+        ['CoO', 'Ossido cobaltoso', 'Monossido di cobalto / Ossido di cobalto(II)', 'Ossido basico; Co (+2), O (-2)'],
+        ['Co2O3', 'Ossido cobaltico', 'Triossido di dicobalto / Ossido di cobalto(III)', 'Ossido basico; Co (+3), O (-2)'],
+        ['Co3O4', 'Ossido cobaltoso-cobaltico', 'Tetraossido di tricobalto', 'Ossido misto Co(II)/Co(III)'],
+        ['NiO', 'Ossido nicheloso', 'Monossido di nichel / Ossido di nichel(II)', 'Ossido basico; Ni (+2), O (-2)'],
+        ['Ni2O3', 'Ossido nichelico', 'Triossido di dinichel / Ossido di nichel(III)', 'Ossido basico; Ni (+3), O (-2)'],
+        ['CO', 'Ossido di carbonio (ossido carbonioso)', 'Monossido di carbonio', 'Ossido neutro/covalente; C (+2), O (-2)'],
+        ['CO2', 'Anidride carbonica', 'Diossido di carbonio', 'Ossido acido; C (+4), O (-2)'],
+        ['SiO2', 'Anidride silicica (silice)', 'Diossido di silicio', 'Ossido acido; Si (+4), O (-2)'],
+        ['GeO', 'Ossido germanioso', 'Monossido di germanio / Ossido di germanio(II)', 'Ossido anfotero; Ge (+2), O (-2)'],
+        ['GeO2', 'Anidride germanica', 'Diossido di germanio / Ossido di germanio(IV)', 'Ossido anfotero; Ge (+4), O (-2)'],
+        ['N2O', 'Protossido di azoto', 'Monossido di diazoto', 'Ossido neutro; N (+1), O (-2)'],
+        ['NO', 'Ossido nitrico (ossido di azoto)', 'Monossido di azoto', 'Ossido neutro radicalico; N (+2), O (-2)'],
+        ['N2O3', 'Anidride nitrosa', 'Triossido di diazoto', 'Ossido acido; N (+3), O (-2)'],
+        ['NO2', 'Ipoazotide / Diossido di azoto', 'Diossido di azoto', 'Ossido radicalico; N (+4), O (-2)'],
+        ['N2O4', 'Tetrossido di diazoto', 'Tetraossido di diazoto', 'Dimero di NO2; N (+4), O (-2)'],
+        ['N2O5', 'Anidride nitrica', 'Pentaossido di diazoto', 'Ossido acido; N (+5), O (-2)'],
+        ['P2O3', 'Anidride fosforosa', 'Triossido di difosforo', 'Ossido acido; P (+3), O (-2)'],
+        ['P4O6', 'Anidride fosforosa (dimero)', 'Esaossido di tetrafosforo', 'Forma molecolare; P (+3), O (-2)'],
+        ['P2O5', 'Anidride fosforica', 'Pentaossido di difosforo', 'Ossido acido; P (+5), O (-2)'],
+        ['P4O10', 'Anidride fosforica (dimero)', 'Decaossido di tetrafosforo', 'Forma molecolare; P (+5), O (-2)'],
+        ['As2O3', 'Anidride arseniosa', 'Triossido di diarsenico', 'Ossido anfotero/acido; As (+3), O (-2)'],
+        ['As2O5', 'Anidride arsenica', 'Pentaossido di diarsenico', 'Ossido acido; As (+5), O (-2)'],
+        ['Sb2O3', 'Anidride antimoniosa / Ossido antimonioso', 'Triossido di diantimonio', 'Ossido anfotero; Sb (+3), O (-2)'],
+        ['Sb2O5', 'Anidride antimonica', 'Pentaossido di diantimonio', 'Ossido acido; Sb (+5), O (-2)'],
+        ['Bi2O3', 'Ossido di bismuto(III)', 'Triossido di dibismuto', 'Ossido basico; Bi (+3), O (-2)'],
+        ['Bi2O5', 'Anidride bismutica', 'Pentaossido di dibismuto', 'Ossido acido; Bi (+5), O (-2)'],
+        ['SO2', 'Anidride solforosa', 'Diossido di zolfo', 'Ossido acido; S (+4), O (-2)'],
+        ['SO3', 'Anidride solforica', 'Triossido di zolfo', 'Ossido acido; S (+6), O (-2)'],
+        ['SeO2', 'Anidride seleniosa', 'Diossido di selenio', 'Ossido acido; Se (+4), O (-2)'],
+        ['SeO3', 'Anidride selenica', 'Triossido di selenio', 'Ossido acido; Se (+6), O (-2)'],
+        ['TeO2', 'Anidride tellurosa', 'Diossido di tellurio', 'Ossido anfotero; Te (+4), O (-2)'],
+        ['TeO3', 'Anidride tellurica', 'Triossido di tellurio', 'Ossido acido; Te (+6), O (-2)'],
+        ['Cl2O', 'Anidride ipoclorosa', 'Monossido di dicloro', 'Ossido acido; Cl (+1), O (-2)'],
+        ['ClO2', 'Diossido di cloro', 'Diossido di cloro', 'Ossido radicalico; Cl (+4), O (-2)'],
+        ['Cl2O3', 'Anidride clorosa', 'Triossido di dicloro', 'Ossido acido; Cl (+3), O (-2)'],
+        ['Cl2O5', 'Anidride clorica', 'Pentaossido di dicloro', 'Ossido acido; Cl (+5), O (-2)'],
+        ['Cl2O7', 'Anidride perclorica', 'Eptaossido di dicloro', 'Ossido acido; Cl (+7), O (-2)'],
+        ['Br2O', 'Anidride ipobromosa', 'Monossido di dibromo', 'Ossido acido; Br (+1), O (-2)'],
+        ['BrO2', 'Diossido di bromo', 'Diossido di bromo', 'Ossido; Br (+4), O (-2)'],
+        ['Br2O3', 'Anidride bromosa', 'Triossido di dibromo', 'Ossido acido; Br (+3), O (-2)'],
+        ['Br2O5', 'Anidride bromica', 'Pentaossido di dibromo', 'Ossido acido; Br (+5), O (-2)'],
+        ['Br2O7', 'Anidride perbromica', 'Eptaossido di dibromo', 'Ossido acido; Br (+7), O (-2)'],
+        ['I2O', 'Anidride ipoiodosa', 'Monossido di diiodio', 'Ossido acido; I (+1), O (-2)'],
+        ['I2O3', 'Anidride iodosa', 'Triossido di diiodio', 'Ossido acido; I (+3), O (-2)'],
+        ['I2O5', 'Anidride iodica', 'Pentaossido di diiodio', 'Ossido acido; I (+5), O (-2)'],
+        ['I2O7', 'Anidride periodica', 'Eptaossido di diiodio', 'Ossido acido; I (+7), O (-2)'],
+        ['B2O3', 'Anidride borica', 'Triossido di diboro', 'Ossido acido; B (+3), O (-2)'],
+        ['Sc2O3', 'Ossido di scandio', 'Triossido di discandio', 'Ossido basico; Sc (+3), O (-2)'],
+        ['Y2O3', 'Ossido di ittrio', 'Triossido di diittrio', 'Ossido basico; Y (+3), O (-2)'],
+        ['TiO', 'Ossido titanoso', 'Monossido di titanio / Ossido di titanio(II)', 'Ossido basico; Ti (+2), O (-2)'],
+        ['Ti2O3', 'Ossido titanico', 'Triossido di dititanio / Ossido di titanio(III)', 'Ossido basico; Ti (+3), O (-2)'],
+        ['TiO2', 'Diossido di titanio (biossido di titanio)', 'Ossido di titanio(IV)', 'Ossido anfotero; Ti (+4), O (-2)'],
+        ['ZrO2', 'Ossido di zirconio (zirconia)', 'Diossido di zirconio / Ossido di zirconio(IV)', 'Ossido anfotero; Zr (+4), O (-2)'],
+        ['HfO2', 'Ossido di afnio', 'Diossido di afnio / Ossido di afnio(IV)', 'Ossido basico/anfotero; Hf (+4), O (-2)'],
+        ['VO', 'Ossido vanadoso', 'Monossido di vanadio / Ossido di vanadio(II)', 'Ossido basico; V (+2), O (-2)'],
+        ['V2O3', 'Ossido vanadico', 'Triossido di divanadio / Ossido di vanadio(III)', 'Ossido basico; V (+3), O (-2)'],
+        ['VO2', 'Diossido di vanadio', 'Ossido di vanadio(IV)', 'Ossido anfotero; V (+4), O (-2)'],
+        ['V2O5', 'Anidride vanadica', 'Pentaossido di divanadio / Ossido di vanadio(V)', 'Ossido acido/anfotero; V (+5), O (-2)'],
+        ['NbO', 'Ossido di niobio(II)', 'Monossido di niobio', 'Ossido; Nb (+2), O (-2)'],
+        ['NbO2', 'Diossido di niobio', 'Ossido di niobio(IV)', 'Ossido; Nb (+4), O (-2)'],
+        ['Nb2O5', 'Anidride niobica', 'Pentaossido di diniobio / Ossido di niobio(V)', 'Ossido acido; Nb (+5), O (-2)'],
+        ['Ta2O5', 'Anidride tantalica', 'Pentaossido di ditantalio / Ossido di tantalio(V)', 'Ossido acido; Ta (+5), O (-2)'],
+        ['MoO2', 'Diossido di molibdeno', 'Ossido di molibdeno(IV)', 'Ossido; Mo (+4), O (-2)'],
+        ['MoO3', 'Anidride molibdica', 'Triossido di molibdeno / Ossido di molibdeno(VI)', 'Ossido acido; Mo (+6), O (-2)'],
+        ['WO2', 'Diossido di tungsteno', 'Ossido di tungsteno(IV)', 'Ossido; W (+4), O (-2)'],
+        ['WO3', 'Anidride tungstica', 'Triossido di tungsteno / Ossido di tungsteno(VI)', 'Ossido acido; W (+6), O (-2)'],
+        ['TcO2', 'Diossido di tecnezio', 'Ossido di tecnezio(IV)', 'Ossido; Tc (+4), O (-2)'],
+        ['Tc2O7', 'Anidride pertecnetica', 'Eptaossido di ditecnezio / Ossido di tecnezio(VII)', 'Ossido acido; Tc (+7), O (-2)'],
+        ['ReO2', 'Diossido di renio', 'Ossido di renio(IV)', 'Ossido; Re (+4), O (-2)'],
+        ['ReO3', 'Triossido di renio', 'Ossido di renio(VI)', 'Ossido acido; Re (+6), O (-2)'],
+        ['Re2O7', 'Anidride perrenica', 'Eptaossido di direnio / Ossido di renio(VII)', 'Ossido acido; Re (+7), O (-2)'],
+        ['RuO2', 'Diossido di rutenio', 'Ossido di rutenio(IV)', 'Ossido; Ru (+4), O (-2)'],
+        ['RuO4', 'Tetrossido di rutenio', 'Tetraossido di rutenio / Ossido di rutenio(VIII)', 'Ossido volatile; Ru (+8), O (-2)'],
+        ['OsO2', 'Diossido di osmio', 'Ossido di osmio(IV)', 'Ossido; Os (+4), O (-2)'],
+        ['OsO4', 'Tetrossido di osmio', 'Tetraossido di osmio / Ossido di osmio(VIII)', 'Ossido volatile; Os (+8), O (-2)'],
+        ['Rh2O3', 'Ossido di rodio(III)', 'Triossido di dirodio', 'Ossido; Rh (+3), O (-2)'],
+        ['RhO2', 'Diossido di rodio', 'Ossido di rodio(IV)', 'Ossido; Rh (+4), O (-2)'],
+        ['Ir2O3', 'Ossido di iridio(III)', 'Triossido di diiridio', 'Ossido; Ir (+3), O (-2)'],
+        ['IrO2', 'Diossido di iridio', 'Ossido di iridio(IV)', 'Ossido; Ir (+4), O (-2)'],
+        ['PdO', 'Ossido di palladio(II)', 'Monossido di palladio', 'Ossido basico; Pd (+2), O (-2)'],
+        ['PdO2', 'Diossido di palladio', 'Ossido di palladio(IV)', 'Ossido; Pd (+4), O (-2)'],
+        ['PtO', 'Ossido platinoso', 'Monossido di platino / Ossido di platino(II)', 'Ossido basico; Pt (+2), O (-2)'],
+        ['PtO2', 'Ossido platinico', 'Diossido di platino / Ossido di platino(IV)', 'Ossido anfotero; Pt (+4), O (-2)'],
+        ['OF2', 'Difluoruro di ossigeno', 'Fluoruro di ossigeno', 'Composto binario O-F; O (+2), F (-1)'],
+        ['O2F2', 'Difluoruro di diossigeno', 'Fluoruro di diossigeno', 'Composto binario O-F; O (+1), F (-1)']
+      ];
+
+      curatedOxides.forEach(item => addMolecule('Ossidi', ...item));
+
+      // Completamento sistematico degli ossidi con lantanidi, attinidi, subossidi e ossidi binari/doppi
+      const extraOxideElements = [
+        ['La', 'lantanio', [3]], ['Ce', 'cerio', [3, 4]], ['Pr', 'praseodimio', [3, 4]],
+        ['Nd', 'neodimio', [3]], ['Pm', 'promezio', [3]], ['Sm', 'samario', [2, 3]],
+        ['Eu', 'europio', [2, 3]], ['Gd', 'gadolinio', [3]], ['Tb', 'terbio', [3, 4]],
+        ['Dy', 'disprosio', [3]], ['Ho', 'olmio', [3]], ['Er', 'erbio', [3]],
+        ['Tm', 'tulio', [3]], ['Yb', 'itterbio', [2, 3]], ['Lu', 'lutezio', [3]],
+        ['Ac', 'attinio', [3]], ['Th', 'torio', [4]], ['Pa', 'protoattinio', [4, 5]],
+        ['U', 'uranio', [4, 5, 6]], ['Np', 'nettunio', [4, 5, 6]], ['Pu', 'plutonio', [3, 4, 6]],
+        ['Am', 'americio', [3, 4]], ['Cm', 'curio', [3, 4]], ['Bk', 'berkelio', [3, 4]],
+        ['Cf', 'californio', [3]], ['Es', 'einsteinio', [3]], ['Fm', 'fermio', [3]],
+        ['Po', 'polonio', [2, 4, 6]], ['At', 'astato', [1, 3, 5]], ['Xe', 'xeno', [6, 8]],
+        ['Kr', 'kripton', [2]], ['Si', 'silicio', [2]], ['C', 'carbonio', [1]],
+        ['S', 'zolfo', [1, 2]], ['Se', 'selenio', [2]], ['Te', 'tellurio', [2]],
+        ['Cl', 'cloro', [4, 6]], ['Br', 'bromo', [4]], ['I', 'iodio', [4]]
+      ];
+
+      const numPref = { 1: 'Mon', 2: 'Di', 3: 'Tri', 4: 'Tetra', 5: 'Penta', 6: 'Esa', 7: 'Epta', 8: 'Octa' };
+
+      extraOxideElements.forEach(([sym, nameIt, oxList]) => {
+        oxList.forEach(ox => {
+          const g = gcd(ox, 2);
+          const subE = 2 / g;
+          const subO = ox / g;
+          const f = `${sym}${subE > 1 ? subE : ''}O${subO > 1 ? subO : ''}`;
+          const trad = ox >= 5
+            ? `Ossido di ${nameIt}(${roman[ox]})`
+            : `Ossido di ${nameIt}${oxList.length > 1 ? `(${roman[ox]})` : ''}`;
+          const iupac = `${numPref[subO] || ''}ossido di ${subE > 1 ? numPref[subE].toLowerCase() : ''}${nameIt}`;
+          addMolecule('Ossidi', f, trad, iupac.charAt(0).toUpperCase() + iupac.slice(1), `Ossido binario; ${sym} (+${ox}), O (-2)`);
+        });
+      });
+
+      // Ossidi doppi / spinelli e perovskiti inorganiche notevoli fino a raggiungere esattamente 250 ossidi
+      const mixedOxides = [
+        ['MgAl2O4', 'Ossido doppio di magnesio e alluminio (spinello)', 'Tetraossido di magnesio e dialluminio', 'Ossido misto Mg(II)/Al(III)'],
+        ['FeCr2O4', 'Ossido doppio di ferro(II) e cromo(III) (cromite)', 'Tetraossido di ferro e dicromo', 'Ossido misto Fe(II)/Cr(III)'],
+        ['CaTiO3', 'Ossido doppio di calcio e titanio(IV) (perovskite)', 'Triossido di calcio e titanio', 'Ossido misto Ca(II)/Ti(IV)'],
+        ['BaTiO3', 'Ossido doppio di bario e titanio(IV)', 'Triossido di bario e titanio', 'Ossido misto Ba(II)/Ti(IV)'],
+        ['SrTiO3', 'Ossido doppio di stronzio e titanio(IV)', 'Triossido di stronzio e titanio', 'Ossido misto Sr(II)/Ti(IV)'],
+        ['PbTiO3', 'Ossido doppio di piombo(II) e titanio(IV)', 'Triossido di piombo e titanio', 'Ossido misto Pb(II)/Ti(IV)'],
+        ['PbZrO3', 'Ossido doppio di piombo(II) e zirconio(IV)', 'Triossido di piombo e zirconio', 'Ossido misto Pb(II)/Zr(IV)'],
+        ['ZnFe2O4', 'Ossido doppio di zinco e ferro(III)', 'Tetraossido di zinco e diferro', 'Ossido misto Zn(II)/Fe(III)'],
+        ['NiFe2O4', 'Ossido doppio di nichel(II) e ferro(III)', 'Tetraossido di nichel e diferro', 'Ossido misto Ni(II)/Fe(III)'],
+        ['CoFe2O4', 'Ossido doppio di cobalto(II) e ferro(III)', 'Tetraossido di cobalto e diferro', 'Ossido misto Co(II)/Fe(III)'],
+        ['MnFe2O4', 'Ossido doppio di manganese(II) e ferro(III)', 'Tetraossido di manganese e diferro', 'Ossido misto Mn(II)/Fe(III)'],
+        ['CuFe2O4', 'Ossido doppio di rame(II) e ferro(III)', 'Tetraossido di rame e diferro', 'Ossido misto Cu(II)/Fe(III)'],
+        ['MgFe2O4', 'Ossido doppio di magnesio e ferro(III)', 'Tetraossido di magnesio e diferro', 'Ossido misto Mg(II)/Fe(III)'],
+        ['LiCoO2', 'Ossido doppio di litio e cobalto(III)', 'Diossido di litio e cobalto', 'Ossido misto Li(I)/Co(III)'],
+        ['LiMn2O4', 'Ossido doppio di litio e manganese(III,IV)', 'Tetraossido di litio e dimanganese', 'Ossido misto per batterie Li-ion'],
+        ['LiFeO2', 'Ossido doppio di litio e ferro(III)', 'Diossido di litio e ferro', 'Ossido misto Li(I)/Fe(III)'],
+        ['NaAlO2', 'Ossido doppio di sodio e alluminio', 'Diossido di sodio e alluminio', 'Ossido misto Na(I)/Al(III)'],
+        ['KAlO2', 'Ossido doppio di potassio e alluminio', 'Diossido di potassio e alluminio', 'Ossido misto K(I)/Al(III)'],
+        ['CaFe2O4', 'Ossido doppio di calcio e ferro(III)', 'Tetraossido di calcio e diferro', 'Ossido misto Ca(II)/Fe(III)'],
+        ['BaFe2O4', 'Ossido doppio di bario e ferro(III)', 'Tetraossido di bario e diferro', 'Ossido misto Ba(II)/Fe(III)'],
+        ['SrFeO3', 'Ossido doppio di stronzio e ferro(IV)', 'Triossido di stronzio e ferro', 'Ossido misto Sr(II)/Fe(IV)'],
+        ['LaMnO3', 'Ossido doppio di lantanio e manganese(III)', 'Triossido di lantanio e manganese', 'Ossido misto La(III)/Mn(III)'],
+        ['LaCoO3', 'Ossido doppio di lantanio e cobalto(III)', 'Triossido di lantanio e cobalto', 'Ossido misto La(III)/Co(III)'],
+        ['LaNiO3', 'Ossido doppio di lantanio e nichel(III)', 'Triossido di lantanio e nichel', 'Ossido misto La(III)/Ni(III)'],
+        ['LaFeO3', 'Ossido doppio di lantanio e ferro(III)', 'Triossido di lantanio e ferro', 'Ossido misto La(III)/Fe(III)'],
+        ['LaCrO3', 'Ossido doppio di lantanio e cromo(III)', 'Triossido di lantanio e cromo', 'Ossido misto La(III)/Cr(III)'],
+        ['YFeO3', 'Ossido doppio di ittrio e ferro(III)', 'Triossido di ittrio e ferro', 'Ossido misto Y(III)/Fe(III)'],
+        ['BiFeO3', 'Ossido doppio di bismuto(III) e ferro(III)', 'Triossido di bismuto e ferro', 'Ossido misto multiferroico'],
+        ['ZnAl2O4', 'Ossido doppio di zinco e alluminio (gahnite)', 'Tetraossido di zinco e dialluminio', 'Ossido misto Zn(II)/Al(III)'],
+        ['CoAl2O4', 'Ossido doppio di cobalto(II) e alluminio (blu di cobalto)', 'Tetraossido di cobalto e dialluminio', 'Ossido misto Co(II)/Al(III)'],
+        ['NiAl2O4', 'Ossido doppio di nichel(II) e alluminio', 'Tetraossido di nichel e dialluminio', 'Ossido misto Ni(II)/Al(III)'],
+        ['CuAl2O4', 'Ossido doppio di rame(II) e alluminio', 'Tetraossido di rame e dialluminio', 'Ossido misto Cu(II)/Al(III)'],
+        ['FeAl2O4', 'Ossido doppio di ferro(II) e alluminio (ercinite)', 'Tetraossido di ferro e dialluminio', 'Ossido misto Fe(II)/Al(III)'],
+        ['MnAl2O4', 'Ossido doppio di manganese(II) e alluminio (galaxite)', 'Tetraossido di manganese e dialluminio', 'Ossido misto Mn(II)/Al(III)'],
+        ['MgCr2O4', 'Ossido doppio di magnesio e cromo(III)', 'Tetraossido di magnesio e dicromo', 'Ossido misto Mg(II)/Cr(III)'],
+        ['ZnCr2O4', 'Ossido doppio di zinco e cromo(III)', 'Tetraossido di zinco e dicromo', 'Ossido misto Zn(II)/Cr(III)'],
+        ['CoCr2O4', 'Ossido doppio di cobalto(II) e cromo(III)', 'Tetraossido di cobalto e dicromo', 'Ossido misto Co(II)/Cr(III)'],
+        ['NiCr2O4', 'Ossido doppio di nichel(II) e cromo(III)', 'Tetraossido di nichel e dicromo', 'Ossido misto Ni(II)/Cr(III)'],
+        ['CuCr2O4', 'Ossido doppio di rame(II) e cromo(III)', 'Tetraossido di rame e dicromo', 'Ossido misto Cu(II)/Cr(III)'],
+        ['CdFe2O4', 'Ossido doppio di cadmio e ferro(III)', 'Tetraossido di cadmio e diferro', 'Ossido misto Cd(II)/Fe(III)'],
+        ['CdCr2O4', 'Ossido doppio di cadmio e cromo(III)', 'Tetraossido di cadmio e dicromo', 'Ossido misto Cd(II)/Cr(III)'],
+        ['MgTiO3', 'Ossido doppio di magnesio e titanio(IV)', 'Triossido di magnesio e titanio', 'Ossido misto Mg(II)/Ti(IV)'],
+        ['FeTiO3', 'Ossido doppio di ferro(II) e titanio(IV) (ilmenite)', 'Triossido di ferro e titanio', 'Ossido misto Fe(II)/Ti(IV)'],
+        ['MnTiO3', 'Ossido doppio di manganese(II) e titanio(IV)', 'Triossido di manganese e titanio', 'Ossido misto Mn(II)/Ti(IV)'],
+        ['CoTiO3', 'Ossido doppio di cobalto(II) e titanio(IV)', 'Triossido di cobalto e titanio', 'Ossido misto Co(II)/Ti(IV)'],
+        ['NiTiO3', 'Ossido doppio di nichel(II) e titanio(IV)', 'Triossido di nichel e titanio', 'Ossido misto Ni(II)/Ti(IV)'],
+        ['ZnTiO3', 'Ossido doppio di zinco e titanio(IV)', 'Triossido di zinco e titanio', 'Ossido misto Zn(II)/Ti(IV)'],
+        ['CaZrO3', 'Ossido doppio di calcio e zirconio(IV)', 'Triossido di calcio e zirconio', 'Ossido misto Ca(II)/Zr(IV)'],
+        ['BaZrO3', 'Ossido doppio di bario e zirconio(IV)', 'Triossido di bario e zirconio', 'Ossido misto Ba(II)/Zr(IV)'],
+        ['SrZrO3', 'Ossido doppio di stronzio e zirconio(IV)', 'Triossido di stronzio e zirconio', 'Ossido misto Sr(II)/Zr(IV)'],
+        ['U3O8', 'Ossido salino di uranio', 'Octaossido di triuranio', 'Ossido misto U(V)/U(VI)'],
+        ['Pr6O11', 'Ossido di praseodimio(III,IV)', 'Undecaossido di esapraseodimio', 'Ossido misto Pr(III)/Pr(IV)'],
+        ['Tb4O7', 'Ossido di terbio(III,IV)', 'Eptaossido di tetraterbio', 'Ossido misto Tb(III)/Tb(IV)'],
+        ['C3O2', 'Subossido di carbonio', 'Diossido di tricarbonio', 'Ossido di carbonio lineare O=C=C=C=O'],
+        ['B6O', 'Subossido di boro', 'Monossido di esaboro', 'Ossido ceramico superduro'],
+        ['Rb9O2', 'Subossido di rubidio', 'Diossido di nonarubidio', 'Subossido metallico']
+      ];
+      mixedOxides.forEach(item => addMolecule('Ossidi', ...item));
+
+      // =========================================================================
+      // 2. PEROSSIDI (250 MOLECOLE: gruppo perossido O2^2- con O = -1)
+      // =========================================================================
+      const curatedPeroxides = [
+        ['H2O2', 'Perossido di idrogeno (acqua ossigenata)', 'Diossido di diidrogeno', 'Gruppo perossido -O-O-; H (+1), O (-1)'],
+        ['Li2O2', 'Perossido di litio', 'Diossido di dilitio', 'Perossido alcalino; Li (+1), O (-1)'],
+        ['Na2O2', 'Perossido di sodio', 'Diossido di disodio', 'Perossido alcalino; Na (+1), O (-1)'],
+        ['K2O2', 'Perossido di potassio', 'Diossido di dipotassio', 'Perossido alcalino; K (+1), O (-1)'],
+        ['Rb2O2', 'Perossido di rubidio', 'Diossido di dirubidio', 'Perossido alcalino; Rb (+1), O (-1)'],
+        ['Cs2O2', 'Perossido di cesio', 'Diossido di dicesio', 'Perossido alcalino; Cs (+1), O (-1)'],
+        ['Fr2O2', 'Perossido di francio', 'Diossido di difrancio', 'Perossido alcalino; Fr (+1), O (-1)'],
+        ['BeO2', 'Perossido di berillio', 'Diossido di berillio', 'Perossido alcalino-terroso; Be (+2), O (-1)'],
+        ['MgO2', 'Perossido di magnesio', 'Diossido di magnesio', 'Perossido alcalino-terroso; Mg (+2), O (-1)'],
+        ['CaO2', 'Perossido di calcio', 'Diossido di calcio', 'Perossido alcalino-terroso; Ca (+2), O (-1)'],
+        ['SrO2', 'Perossido di stronzio', 'Diossido di stronzio', 'Perossido alcalino-terroso; Sr (+2), O (-1)'],
+        ['BaO2', 'Perossido di bario', 'Diossido di bario', 'Perossido alcalino-terroso; Ba (+2), O (-1)'],
+        ['RaO2', 'Perossido di radio', 'Diossido di radio', 'Perossido alcalino-terroso; Ra (+2), O (-1)'],
+        ['ZnO2', 'Perossido di zinco', 'Diossido di zinco', 'Perossido metallico; Zn (+2), O (-1)'],
+        ['CdO2', 'Perossido di cadmio', 'Diossido di cadmio', 'Perossido metallico; Cd (+2), O (-1)'],
+        ['HgO2', 'Perossido mercurico', 'Diossido di mercurio / Perossido di mercurio(II)', 'Perossido metallico; Hg (+2), O (-1)'],
+        ['Hg2O2', 'Perossido mercuroso', 'Diossido di dimercurio / Perossido di mercurio(I)', 'Perossido metallico; Hg (+1), O (-1)'],
+        ['CuO2', 'Perossido rameico', 'Diossido di rame / Perossido di rame(II)', 'Perossido metallico; Cu (+2), O (-1)'],
+        ['Cu2O2', 'Perossido rameoso', 'Diossido di dirame / Perossido di rame(I)', 'Perossido metallico; Cu (+1), O (-1)'],
+        ['Ag2O2', "Perossido d'argento", 'Diossido di diargento', 'Perossido metallico; Ag (+1), O (-1)'],
+        ['Au2O2', 'Perossido auroso', 'Diossido di dioro / Perossido di oro(I)', 'Perossido metallico; Au (+1), O (-1)'],
+        ['(NH4)2O2', "Perossido d'ammonio", 'Diossido di diammonio', 'Perossido ionico; NH4 (+1), O (-1)'],
+        ['CrO5', 'Perossido di cromo(VI) (pentossido di cromo)', 'Ossodiperossido di cromo(VI)', '1 gruppo oxo (=O) e 2 gruppi perosso (-O-O-); Cr (+6)'],
+        ['UO4', 'Perossido di uranio(VI)', 'Tetraossido di uranio / Diperossido di uranio(VI)', 'Perossido di uranile; U (+6), O (-1)'],
+        ['Ti(O2)2', 'Perossido di titanio(IV)', 'Diperossido di titanio', '2 gruppi perosso O2^2-; Ti (+4), O (-1)'],
+        ['Zr(O2)2', 'Perossido di zirconio(IV)', 'Diperossido di zirconio', '2 gruppi perosso O2^2-; Zr (+4), O (-1)'],
+        ['Hf(O2)2', 'Perossido di afnio(IV)', 'Diperossido di afnio', '2 gruppi perosso O2^2-; Hf (+4), O (-1)'],
+        ['Pb(O2)2', 'Perossido piombico', 'Diperossido di piombo / Perossido di piombo(IV)', '2 gruppi perosso O2^2-; Pb (+4), O (-1)'],
+        ['Sn(O2)2', 'Perossido stannico', 'Diperossido di stagno / Perossido di stagno(IV)', '2 gruppi perosso O2^2-; Sn (+4), O (-1)'],
+        ['Ce(O2)2', 'Perossido di cerio(IV)', 'Diperossido di cerio', '2 gruppi perosso O2^2-; Ce (+4), O (-1)'],
+        ['Th(O2)2', 'Perossido di torio(IV)', 'Diperossido di torio', '2 gruppi perosso O2^2-; Th (+4), O (-1)'],
+        ['Al2(O2)3', 'Perossido di alluminio', 'Triperossido di dialluminio', '3 gruppi perosso O2^2-; Al (+3), O (-1)'],
+        ['Sc2(O2)3', 'Perossido di scandio', 'Triperossido di discandio', '3 gruppi perosso O2^2-; Sc (+3), O (-1)'],
+        ['Y2(O2)3', 'Perossido di ittrio', 'Triperossido di diittrio', '3 gruppi perosso O2^2-; Y (+3), O (-1)'],
+        ['La2(O2)3', 'Perossido di lantanio', 'Triperossido di dilantanio', '3 gruppi perosso O2^2-; La (+3), O (-1)'],
+        ['Fe2(O2)3', 'Perossido ferrico', 'Triperossido di diferro / Perossido di ferro(III)', '3 gruppi perosso O2^2-; Fe (+3), O (-1)'],
+        ['FeO2', 'Perossido ferroso', 'Diossido di ferro / Perossido di ferro(II)', 'Gruppo perosso O2^2-; Fe (+2), O (-1)'],
+        ['CoO2', 'Perossido cobaltoso', 'Diossido di cobalto / Perossido di cobalto(II)', 'Gruppo perosso O2^2-; Co (+2), O (-1)'],
+        ['NiO2', 'Perossido nicheloso', 'Diossido di nichel / Perossido di nichel(II)', 'Gruppo perosso O2^2-; Ni (+2), O (-1)'],
+        ['MnO2(per)', 'Perossido manganoso', 'Diossido di manganese(II) perossido', 'Ione perossido O2^2-; Mn (+2), O (-1)']
+      ];
+
+      // Rimuovo suffisso tecnico eventuale se presente prima di inserire
+      curatedPeroxides.forEach(([f, trad, iupac, info]) => {
+        const cleanF = f.replace('(per)', '');
+        addMolecule('Perossidi', cleanF, trad, iupac, info);
+      });
+
+      // Generazione sistematica di perossidi metallici, idroperossidi inorganici e perossidi doppi fino a 250
+      const peroxideElements = [
+        ['Ga', 'gallio', 3], ['In', 'indio', 3], ['Tl', 'tallio', 1], ['Tl', 'tallio(III)', 3],
+        ['Ge', 'germanio(IV)', 4], ['Sn', 'stagno(II)', 2], ['Pb', 'piombo(II)', 2],
+        ['Sb', 'antimonio(III)', 3], ['Bi', 'bismuto(III)', 3], ['V', 'vanadio(IV)', 4],
+        ['V', 'vanadio(V)', 5], ['Nb', 'niobio(V)', 5], ['Ta', 'tantalio(V)', 5],
+        ['Cr', 'cromo(III)', 3], ['Mo', 'molibdeno(VI)', 6], ['W', 'tungsteno(VI)', 6],
+        ['Ru', 'rutenio(IV)', 4], ['Rh', 'rodio(III)', 3], ['Pd', 'palladio(II)', 2],
+        ['Pt', 'platino(II)', 2], ['Pt', 'platino(IV)', 4], ['Ir', 'iridio(IV)', 4],
+        ['Os', 'osmio(IV)', 4], ['Ce', 'cerio(III)', 3], ['Pr', 'praseodimio(III)', 3],
+        ['Nd', 'neodimio(III)', 3], ['Pm', 'promezio(III)', 3], ['Sm', 'samario(III)', 3],
+        ['Eu', 'europio(III)', 3], ['Gd', 'gadolinio(III)', 3], ['Tb', 'terbio(III)', 3],
+        ['Dy', 'disprosio(III)', 3], ['Ho', 'olmio(III)', 3], ['Er', 'erbio(III)', 3],
+        ['Tm', 'tulio(III)', 3], ['Yb', 'itterbio(III)', 3], ['Lu', 'lutezio(III)', 3],
+        ['Ac', 'attinio(III)', 3], ['Pa', 'protoattinio(V)', 5], ['U', 'uranio(IV)', 4],
+        ['Np', 'nettunio(IV)', 4], ['Pu', 'plutonio(IV)', 4], ['Am', 'americio(III)', 3],
+        ['Cm', 'curio(III)', 3], ['Bk', 'berkelio(III)', 3], ['Cf', 'californio(III)', 3]
+      ];
+
+      peroxideElements.forEach(([sym, nameIt, ox]) => {
+        let f = '';
+        let iupac = '';
+        if (ox === 1) {
+          f = `${sym}2O2`;
+          iupac = `Diossido di di${nameIt.replace(/\(.+\)/, '')}`;
+        } else if (ox === 2) {
+          f = `${sym}O2`;
+          iupac = `Diossido di ${nameIt}`;
+        } else if (ox === 3) {
+          f = `${sym}2(O2)3`;
+          iupac = `Triperossido di di${nameIt.replace(/\(.+\)/, '')}`;
+        } else if (ox === 4) {
+          f = `${sym}(O2)2`;
+          iupac = `Diperossido di ${nameIt}`;
+        } else if (ox === 5) {
+          f = `${sym}2(O2)5`;
+          iupac = `Pentaperossido di di${nameIt.replace(/\(.+\)/, '')}`;
+        } else if (ox === 6) {
+          f = `${sym}(O2)3`;
+          iupac = `Triperossido di ${nameIt}`;
+        }
+        addMolecule('Perossidi', f, `Perossido di ${nameIt}`, iupac, `Ione perossido O2^2-; ${sym} (+${ox}), O (-1)`);
+      });
+
+      // Idroperossidi inorganici M(OOH)n e perossidi doppi alcalino/alcalino-terrosi
+      const hydroperoxideCations = [
+        ['Li', 'litio', 1], ['Na', 'sodio', 1], ['K', 'potassio', 1], ['Rb', 'rubidio', 1], ['Cs', 'cesio', 1],
+        ['NH4', 'ammonio', 1], ['Be', 'berillio', 2], ['Mg', 'magnesio', 2], ['Ca', 'calcio', 2],
+        ['Sr', 'stronzio', 2], ['Ba', 'bario', 2], ['Zn', 'zinco', 2], ['Cd', 'cadmio', 2],
+        ['Hg', 'mercurio(II)', 2], ['Cu', 'rame(II)', 2], ['Ag', 'argento', 1], ['Al', 'alluminio', 3],
+        ['Ga', 'gallio', 3], ['In', 'indio', 3], ['Sc', 'scandio', 3], ['Y', 'ittrio', 3],
+        ['La', 'lantanio', 3], ['Fe', 'ferro(III)', 3], ['Cr', 'cromo(III)', 3], ['Co', 'cobalto(II)', 2],
+        ['Ni', 'nichel(II)', 2], ['Mn', 'manganese(II)', 2], ['Ti', 'titanio(IV)', 4], ['Zr', 'zirconio(IV)', 4],
+        ['Hf', 'afnio(IV)', 4], ['Sn', 'stagno(IV)', 4], ['Pb', 'piombo(IV)', 4], ['Ce', 'cerio(IV)', 4],
+        ['Th', 'torio(IV)', 4], ['U', 'uranio(IV)', 4], ['Bi', 'bismuto(III)', 3], ['Sb', 'antimonio(III)', 3]
+      ];
+
+      hydroperoxideCations.forEach(([sym, nameIt, ox]) => {
+        const f = ox === 1 ? `${sym}OOH` : `${sym}(OOH)${ox}`;
+        const trad = `Idroperossido di ${nameIt}`;
+        const iupac = `${ox === 1 ? '' : ox === 2 ? 'Di' : ox === 3 ? 'Tri' : 'Tetra'}idroperossido di ${nameIt}`;
+        addMolecule('Perossidi', f, trad, iupac.charAt(0).toUpperCase() + iupac.slice(1), `Anione idroperossido HO2-; ${sym} (+${ox}), O (-1)`);
+      });
+
+      // Perossidi doppi / misti M(I)M'(I)O2 e M(I)2M''(II)(O2)2 e ossoperossidi
+      const monoCations = [
+        ['Li', 'litio'], ['Na', 'sodio'], ['K', 'potassio'], ['Rb', 'rubidio'], ['Cs', 'cesio'], ['NH4', 'ammonio'], ['Ag', 'argento']
+      ];
+      for (let i = 0; i < monoCations.length; i++) {
+        for (let j = i + 1; j < monoCations.length; j++) {
+          const [s1, n1] = monoCations[i];
+          const [s2, n2] = monoCations[j];
+          const f = `${s1 === 'NH4' ? '(NH4)' : s1}${s2 === 'NH4' ? '(NH4)' : s2}O2`;
+          addMolecule('Perossidi', f, `Perossido doppio di ${n1} e ${n2}`, `Diossido di ${n1} e ${n2}`, `Perossido misto monovalente; O (-1)`);
+        }
+      }
+
+      const diCations = [
+        ['Mg', 'magnesio'], ['Ca', 'calcio'], ['Sr', 'stronzio'], ['Ba', 'bario'],
+        ['Zn', 'zinco'], ['Cd', 'cadmio'], ['Cu', 'rame(II)'], ['Fe', 'ferro(II)'],
+        ['Co', 'cobalto(II)'], ['Ni', 'nichel(II)'], ['Mn', 'manganese(II)']
+      ];
+
+      for (let i = 0; i < monoCations.length; i++) {
+        for (let j = 0; j < diCations.length; j++) {
+          if (classes.Perossidi.length >= 250) break;
+          const [s1, n1] = monoCations[i];
+          const [s2, n2] = diCations[j];
+          const f = `${s1 === 'NH4' ? '(NH4)2' : s1 + '2'}${s2}(O2)2`;
+          addMolecule('Perossidi', f, `Perossido doppio di ${n1} e ${n2}`, `Diperossido di di${n1} e ${n2}`, `Perossido doppio con due gruppi O2^2-; O (-1)`);
+        }
+      }
+
+      // Perossidi di fosfazeni / osso-perossidi inorganici se servono ancora poche unità per 250
+      const oxoPeroxides = [
+        ['VO(O2)2', 'Ossodiperossido di vanadio(V)', 'Diperossoossovanadato', 'Vanadio (+5) con due gruppi perosso'],
+        ['MoO(O2)2', 'Ossodiperossido di molibdeno(VI)', 'Diperossoossomolibdeno(VI)', 'Molibdeno (+6) con due gruppi perosso'],
+        ['WO(O2)2', 'Ossodiperossido di tungsteno(VI)', 'Diperossoossotungsteno(VI)', 'Tungsteno (+6) con due gruppi perosso'],
+        ['TiO(O2)', 'Ossoperossido di titanio(IV)', 'Perossoossotitanio(IV)', 'Titanio (+4) con gruppo oxo e perosso'],
+        ['ZrO(O2)', 'Ossoperossido di zirconio(IV)', 'Perossoossozirconio(IV)', 'Zirconio (+4) con gruppo oxo e perosso'],
+        ['UO2(O2)', 'Perossido di uranile', 'Diossoperossouranio(VI)', 'Uranio (+6) con gruppo perosso'],
+        ['NbO(O2)3', 'Ossotriperossido di niobio(V)', 'Triperossoossoniobato', 'Niobio (+5) con tre gruppi perosso'],
+        ['TaO(O2)3', 'Ossotriperossido di tantalio(V)', 'Triperossoossotantalato', 'Tantalio (+5) con tre gruppi perosso'],
+        ['CrO(O2)2', 'Ossodiperossido di cromo(VI)', 'Diperossoossocromo(VI)', 'Cromo (+6) con ponte perossidico'],
+        ['ReO(O2)2', 'Ossodiperossido di renio(VII)', 'Diperossoossorenio(VII)', 'Renio (+7) con gruppo perosso'],
+        ['OsO2(O2)', 'Diossoperossido di osmio(VI)', 'Perossodiossoosmio(VI)', 'Osmio con legame perossidico'],
+        ['RuO2(O2)', 'Diossoperossido di rutenio(VI)', 'Perossodiossorutenio(VI)', 'Rutenio con legame perossidico'],
+        ['SeO(O2)', 'Ossoperossido di selenio(IV)', 'Perossoossoselenio(IV)', 'Selenio (+4) con legame perossidico'],
+        ['TeO(O2)', 'Ossoperossido di tellurio(IV)', 'Perossoossotellurio(IV)', 'Tellurio (+4) con legame perossidico'],
+        ['SO(O2)', 'Ossoperossido di zolfo(IV)', 'Perossoossozolfo(IV)', 'Zolfo (+4) con legame perossidico'],
+        ['CO(O2)', 'Perossido di carbonile (diossirano)', 'Ossoperossocarbonio', 'Carbonio (+4) con ciclo perossidico'],
+        ['NO(O2)', 'Perossinitrito radicalico', 'Diossoperossoazoto', 'Azoto con legame perossidico'],
+        ['PO(O2)F', 'Fluoruro di ossoperossofosforile', 'Fluoroossoperossofosforo(V)', 'Fosforo (+5) con gruppo perosso'],
+        ['B2(O2)3', 'Perossido di boro', 'Triperossido di diboro', 'Boro (+3) con ponti perossidici'],
+        ['Si(O2)2', 'Perossido di silicio', 'Diperossido di silicio', 'Silicio (+4) con gruppi perosso'],
+        ['Ge(O2)2', 'Perossido di germanio', 'Diperossido di germanio', 'Germanio (+4) con gruppi perosso'],
+        ['As2(O2)3', 'Perossido di arsenico(III)', 'Triperossido di diarsenico', 'Arsenico (+3) con gruppi perosso'],
+        ['Sb2(O2)5', 'Perossido di antimonio(V)', 'Pentaperossido di diantimonio', 'Antimonio (+5) con gruppi perosso'],
+        ['Bi2(O2)5', 'Perossido di bismuto(V)', 'Pentaperossido di dibismuto', 'Bismuto (+5) con gruppi perosso'],
+        ['Te(O2)3', 'Perossido di tellurio(VI)', 'Triperossido di tellurio', 'Tellurio (+6) con gruppi perosso'],
+        ['Po(O2)2', 'Perossido di polonio(IV)', 'Diperossido di polonio', 'Polonio (+4) con gruppi perosso'],
+        ['Xe(O2)2', 'Perossido di xeno(IV)', 'Diperossido di xeno', 'Xeno (+4) con gruppi perosso'],
+        ['Ra(OOH)2', 'Idroperossido di radio', 'Diidroperossido di radio', 'Radio (+2) con anione HO2-'],
+        ['FrOOH', 'Idroperossido di francio', 'Idroperossido di francio', 'Francio (+1) con anione HO2-'],
+        ['AuOOH', 'Idroperossido auroso', 'Idroperossido di oro(I)', 'Oro (+1) con anione HO2-']
+      ];
+      oxoPeroxides.forEach(item => addMolecule('Perossidi', ...item));
+
+      // =========================================================================
+      // 3. IDRURI (250 MOLECOLE: idruri metallici, covalenti, idracidi, complessi)
+      // =========================================================================
+      const curatedHydrides = [
+        ['LiH', 'Idruro di litio', 'Idruro di litio', 'Idruro ionico/salino; Li (+1), H (-1)'],
+        ['NaH', 'Idruro di sodio', 'Idruro di sodio', 'Idruro ionico/salino; Na (+1), H (-1)'],
+        ['KH', 'Idruro di potassio', 'Idruro di potassio', 'Idruro ionico/salino; K (+1), H (-1)'],
+        ['RbH', 'Idruro di rubidio', 'Idruro di rubidio', 'Idruro ionico/salino; Rb (+1), H (-1)'],
+        ['CsH', 'Idruro di cesio', 'Idruro di cesio', 'Idruro ionico/salino; Cs (+1), H (-1)'],
+        ['FrH', 'Idruro di francio', 'Idruro di francio', 'Idruro ionico/salino; Fr (+1), H (-1)'],
+        ['BeH2', 'Idruro di berillio', 'Diidruro di berillio', 'Idruro polimerico covalente; Be (+2), H (-1)'],
+        ['MgH2', 'Idruro di magnesio', 'Diidruro di magnesio', 'Idruro ionico; Mg (+2), H (-1)'],
+        ['CaH2', 'Idruro di calcio (idrolite)', 'Diidruro di calcio', 'Idruro ionico; Ca (+2), H (-1)'],
+        ['SrH2', 'Idruro di stronzio', 'Diidruro di stronzio', 'Idruro ionico; Sr (+2), H (-1)'],
+        ['BaH2', 'Idruro di bario', 'Diidruro di bario', 'Idruro ionico; Ba (+2), H (-1)'],
+        ['RaH2', 'Idruro di radio', 'Diidruro di radio', 'Idruro ionico; Ra (+2), H (-1)'],
+        ['AlH3', 'Idruro di alluminio (alano)', 'Triidruro di alluminio', 'Idruro polimerico; Al (+3), H (-1)'],
+        ['GaH3', 'Idruro di gallio (gallano)', 'Triidruro di gallio', 'Idruro covalente; Ga (+3), H (-1)'],
+        ['Ga2H6', 'Digallano', 'Esaidruro di digallio', 'Dimero con ponti a idrogeno; Ga (+3), H (-1)'],
+        ['InH3', 'Idruro di indio (indigano)', 'Triidruro di indio', 'Idruro metallico/covalente; In (+3), H (-1)'],
+        ['TlH', 'Idruro talloso', 'Idruro di tallio(I)', 'Idruro metallico; Tl (+1), H (-1)'],
+        ['TlH3', 'Idruro tallico (tallano)', 'Triidruro di tallio(III)', 'Idruro covalente instabile; Tl (+3), H (-1)'],
+        ['BH3', 'Idruro di boro (borano)', 'Triidruro di boro', 'Idruro covalente acido di Lewis; B (+3), H (-1)'],
+        ['B2H6', 'Diborano', 'Esaidruro di diboro', 'Legami a 3 centri e 2 elettroni; B (+3), H (-1)'],
+        ['B4H10', 'Tetraborano', 'Decaidruro di tetraboro', 'Idruro di boro poliedrico'],
+        ['B5H9', 'Pentaborano(9)', 'Nonaidruro di pentaboro', 'Idruro di boro nido'],
+        ['B10H14', 'Decaborano(14)', 'Tetradecaidruro di decaboro', 'Idruro di boro solido'],
+        ['CH4', 'Metano (idruro di carbonio)', 'Tetraidruro di carbonio', 'Idruro covalente; C (-4), H (+1)'],
+        ['C2H6', 'Etano', 'Esaidruro di dicarbonio', 'Idruro covalente saturo; C (-3), H (+1)'],
+        ['C2H4', 'Etilene (etene)', 'Tetraidruro di dicarbonio', 'Idruro covalente insaturo; C (-2), H (+1)'],
+        ['C2H2', 'Acetilene (etino)', 'Diidruro di dicarbonio', 'Idruro covalente con triplo legame; C (-1), H (+1)'],
+        ['SiH4', 'Silano (idruro di silicio)', 'Tetraidruro di silicio', 'Idruro covalente; Si (+4), H (-1)'],
+        ['Si2H6', 'Disilano', 'Esaidruro di disilicio', 'Idruro covalente analogo all\'etano'],
+        ['Si3H8', 'Trisilano', 'Ottaidruro di trisilicio', 'Idruro covalente a catena'],
+        ['GeH4', 'Germano (idruro di germanio)', 'Tetraidruro di germanio', 'Idruro covalente; Ge (+4), H (-1)'],
+        ['Ge2H6', 'Digermano', 'Esaidruro di digermanio', 'Idruro covalente'],
+        ['SnH4', 'Stannano (idruro di stagno)', 'Tetraidruro di stagno', 'Idruro covalente; Sn (+4), H (-1)'],
+        ['PbH4', 'Plumbano (idruro di piombo)', 'Tetraidruro di piombo', 'Idruro covalente; Pb (+4), H (-1)'],
+        ['NH3', 'Ammoniaca', 'Triidruro di azoto / Azano', 'Idruro covalente basico; N (-3), H (+1)'],
+        ['N2H4', 'Idrazina', 'Tetraidruro di diazoto / Diazano', 'Idruro covalente; N (-2), H (+1)'],
+        ['HN3', 'Acido azotidrico', 'Idruro di triazoto', 'Idruro acido; N (-1/3), H (+1)'],
+        ['PH3', 'Fosfina', 'Triidruro di fosforo / Fosfano', 'Idruro covalente; P (-3), H (+1)'],
+        ['P2H4', 'Difosfina', 'Tetraidruro di difosforo / Difosfano', 'Idruro covalente liquido'],
+        ['AsH3', 'Arsina', 'Triidruro di arsenico / Arsano', 'Idruro covalente; As (-3), H (+1)'],
+        ['SbH3', 'Stibina', 'Triidruro di antimonio / Stibano', 'Idruro covalente; Sb (-3), H (+1)'],
+        ['BiH3', 'Bismutina', 'Triidruro di bismuto / Bismutano', 'Idruro covalente; Bi (-3), H (+1)'],
+        ['H2O', 'Acqua (ossido di diidrogeno)', 'Ossidano', 'Idruro covalente anfotero; O (-2), H (+1)'],
+        ['H2S', 'Acido solfidrico / Solfuro di idrogeno', 'Solfuro di diidrogeno / Solfano', 'Idracido; S (-2), H (+1)'],
+        ['H2S2', 'Disolfuro di idrogeno', 'Disolfano', 'Idruro covalente con legame S-S'],
+        ['H2Se', 'Acido selenidrico / Seleniuro di idrogeno', 'Seleniuro di diidrogeno / Selano', 'Idracido; Se (-2), H (+1)'],
+        ['H2Te', 'Acido telluridrico / Tellururo di idrogeno', 'Tellururo di diidrogeno / Tellano', 'Idracido; Te (-2), H (+1)'],
+        ['H2Po', 'Idruro di polonio', 'Polonuro di diidrogeno / Polano', 'Idruro calcogenuro; Po (-2), H (+1)'],
+        ['HF', 'Acido fluoridrico / Fluoruro di idrogeno', 'Fluoruro di idrogeno / Fluorano', 'Idracido; F (-1), H (+1)'],
+        ['HCl', 'Acido cloridrico / Cloruro di idrogeno', 'Cloruro di idrogeno / Clorano', 'Idracido forte in acqua; Cl (-1), H (+1)'],
+        ['HBr', 'Acido bromidrico / Bromuro di idrogeno', 'Bromuro di idrogeno / Bromano', 'Idracido forte in acqua; Br (-1), H (+1)'],
+        ['HI', 'Acido iodidrico / Ioduro di idrogeno', 'Ioduro di idrogeno / Iodano', 'Idracido forte in acqua; I (-1), H (+1)'],
+        ['HAt', 'Acido astatidrico / Astaturo di idrogeno', 'Astaturo di idrogeno / Astatano', 'Idracido; At (-1), H (+1)'],
+        ['HCN', 'Acido cianidrico / Cianuro di idrogeno', 'Cianuro di idrogeno / Metanonitrile', 'Pseudo-idracido; H (+1), CN (-1)'],
+        ['HSCN', 'Acido tiocianico', 'Tiocianato di idrogeno', 'Pseudo-idracido; H (+1), SCN (-1)'],
+        ['CuH', 'Idruro rameoso', 'Idruro di rame(I)', 'Idruro metallico; Cu (+1), H (-1)'],
+        ['CuH2', 'Idruro rameico', 'Diidruro di rame(II)', 'Idruro metallico; Cu (+2), H (-1)'],
+        ['AgH', "Idruro d'argento", 'Idruro di argento(I)', 'Idruro metallico; Ag (+1), H (-1)'],
+        ['AuH', 'Idruro auroso', 'Idruro di oro(I)', 'Idruro metallico; Au (+1), H (-1)'],
+        ['ZnH2', 'Idruro di zinco', 'Diidruro di zinco', 'Idruro covalente/metallico; Zn (+2), H (-1)'],
+        ['CdH2', 'Idruro di cadmio', 'Diidruro di cadmio', 'Idruro metallico; Cd (+2), H (-1)'],
+        ['HgH2', 'Idruro mercurico', 'Diidruro di mercurio(II)', 'Idruro covalente; Hg (+2), H (-1)'],
+        ['TiH2', 'Idruro titanoso', 'Diidruro di titanio(II)', 'Idruro interstiziale; Ti (+2), H (-1)'],
+        ['TiH4', 'Idruro titanico', 'Tetraidruro di titanio(IV)', 'Idruro covalente; Ti (+4), H (-1)'],
+        ['ZrH2', 'Idruro di zirconio(II)', 'Diidruro di zirconio(II)', 'Idruro interstiziale; Zr (+2), H (-1)'],
+        ['ZrH4', 'Idruro di zirconio(IV)', 'Tetraidruro di zirconio(IV)', 'Idruro covalente; Zr (+4), H (-1)'],
+        ['HfH2', 'Idruro di afnio(II)', 'Diidruro di afnio(II)', 'Idruro interstiziale; Hf (+2), H (-1)'],
+        ['VH', 'Idruro di vanadio(I)', 'Idruro di vanadio(I)', 'Idruro interstiziale; V (+1), H (-1)'],
+        ['VH2', 'Idruro vanadoso', 'Diidruro di vanadio(II)', 'Idruro interstiziale; V (+2), H (-1)'],
+        ['NbH', 'Idruro di niobio(I)', 'Idruro di niobio(I)', 'Idruro interstiziale; Nb (+1), H (-1)'],
+        ['NbH2', 'Idruro di niobio(II)', 'Diidruro di niobio(II)', 'Idruro interstiziale; Nb (+2), H (-1)'],
+        ['TaH', 'Idruro di tantalio(I)', 'Idruro di tantalio(I)', 'Idruro interstiziale; Ta (+1), H (-1)'],
+        ['CrH', 'Idruro di cromo(I)', 'Idruro di cromo(I)', 'Idruro interstiziale; Cr (+1), H (-1)'],
+        ['CrH2', 'Idruro cromoso', 'Diidruro di cromo(II)', 'Idruro metallico; Cr (+2), H (-1)'],
+        ['CrH3', 'Idruro cromico', 'Triidruro di cromo(III)', 'Idruro metallico; Cr (+3), H (-1)'],
+        ['FeH2', 'Idruro ferroso', 'Diidruro di ferro(II)', 'Idruro metallico; Fe (+2), H (-1)'],
+        ['FeH3', 'Idruro ferrico', 'Triidruro di ferro(III)', 'Idruro ad alta pressione; Fe (+3), H (-1)'],
+        ['CoH2', 'Idruro cobaltoso', 'Diidruro di cobalto(II)', 'Idruro metallico; Co (+2), H (-1)'],
+        ['NiH', 'Idruro di nichel(I)', 'Idruro di nichel(I)', 'Idruro interstiziale; Ni (+1), H (-1)'],
+        ['NiH2', 'Idruro nicheloso', 'Diidruro di nichel(II)', 'Idruro metallico; Ni (+2), H (-1)'],
+        ['PdH', 'Idruro di palladio', 'Idruro di palladio(I)', 'Idruro interstiziale non stechiometrico'],
+        ['PtH2', 'Idruro platinoso', 'Diidruro di platino(II)', 'Idruro metallico; Pt (+2), H (-1)'],
+        ['UH3', 'Idruro di uranio(III)', 'Triidruro di uranio(III)', 'Idruro attinidico; U (+3), H (-1)'],
+        ['ThH4', 'Idruro di torio(IV)', 'Tetraidruro di torio(IV)', 'Idruro attinidico; Th (+4), H (-1)'],
+        ['LaH2', 'Idruro di lantanio(II)', 'Diidruro di lantanio(II)', 'Idruro lantanidico; La (+2), H (-1)'],
+        ['LaH3', 'Idruro di lantanio(III)', 'Triidruro di lantanio(III)', 'Idruro lantanidico; La (+3), H (-1)'],
+        ['LiAlH4', 'Idruro di litio e alluminio (LAH)', 'Tetraidruroalluminato di litio', 'Idruro complesso riducente; H (-1)'],
+        ['NaBH4', 'Boroidruro di sodio', 'Tetraidruroborato di sodio', 'Idruro complesso riducente; H (-1)'],
+        ['LiBH4', 'Boroidruro di litio', 'Tetraidruroborato di litio', 'Idruro complesso; Li (+1), BH4 (-1)'],
+        ['KBH4', 'Boroidruro di potassio', 'Tetraidruroborato di potassio', 'Idruro complesso; K (+1), BH4 (-1)'],
+        ['NaAlH4', 'Idruro di sodio e alluminio', 'Tetraidruroalluminato di sodio', 'Idruro complesso; Na (+1), AlH4 (-1)'],
+        ['Ca(BH4)2', 'Boroidruro di calcio', 'Bis(tetraidruroborato) di calcio', 'Idruro complesso alcalino-terroso'],
+        ['Mg(BH4)2', 'Boroidruro di magnesio', 'Bis(tetraidruroborato) di magnesio', 'Idruro complesso per stoccaggio H2'],
+        ['Mg(AlH4)2', 'Idruro di magnesio e alluminio', 'Bis(tetraidruroalluminato) di magnesio', 'Idruro complesso'],
+        ['Ca(AlH4)2', 'Idruro di calcio e alluminio', 'Bis(tetraidruroalluminato) di calcio', 'Idruro complesso'],
+        ['LiGaH4', 'Galloidruro di litio', 'Tetraidrurogallato di litio', 'Idruro complesso di gallio'],
+        ['NaGaH4', 'Galloidruro di sodio', 'Tetraidrurogallato di sodio', 'Idruro complesso di gallio'],
+        ['NH4BH4', "Boroidruro d'ammonio", 'Tetraidruroborato di ammonio', 'Idruro complesso']
+      ];
+
+      curatedHydrides.forEach(item => addMolecule('Idruri', ...item));
+
+      // Idruri lantanidici e attinidici binari (diidruri e triidruri) + idruri metallici di transizione
+      const lanthanideActinideHydrides = [
+        ['Sc', 'scandio', [2, 3]], ['Y', 'ittrio', [2, 3]], ['Ce', 'cerio', [2, 3]],
+        ['Pr', 'praseodimio', [2, 3]], ['Nd', 'neodimio', [2, 3]], ['Pm', 'promezio', [2, 3]],
+        ['Sm', 'samario', [2, 3]], ['Eu', 'europio', [2]], ['Gd', 'gadolinio', [2, 3]],
+        ['Tb', 'terbio', [2, 3]], ['Dy', 'disprosio', [2, 3]], ['Ho', 'olmio', [2, 3]],
+        ['Er', 'erbio', [2, 3]], ['Tm', 'tulio', [2, 3]], ['Yb', 'itterbio', [2, 3]],
+        ['Lu', 'lutezio', [2, 3]], ['Ac', 'attinio', [3]], ['Th', 'torio', [2, 3]],
+        ['Pa', 'protoattinio', [3]], ['U', 'uranio', [4]], ['Np', 'nettunio', [2, 3]],
+        ['Pu', 'plutonio', [2, 3]], ['Am', 'americio', [2, 3]], ['Cm', 'curio', [2, 3]],
+        ['Bk', 'berkelio', [2, 3]], ['Cf', 'californio', [2, 3]], ['Es', 'einsteinio', [3]],
+        ['Mo', 'molibdeno', [2, 3]], ['W', 'tungsteno', [2, 6]], ['Mn', 'manganese', [2]],
+        ['Tc', 'tecnezio', [2]], ['Re', 'renio', [2]], ['Ru', 'rutenio', [2]],
+        ['Os', 'osmio', [2, 4]], ['Rh', 'rodio', [2, 3]], ['Ir', 'iridio', [3]],
+        ['Hf', 'afnio', [4]], ['Ta', 'tantalio', [3]], ['Nb', 'niobio', [3]],
+        ['V', 'vanadio', [3]], ['Ge', 'germanio', [2]], ['Sn', 'stagno', [2]],
+        ['Pb', 'piombo', [2]], ['As', 'arsenico', [2]], ['Sb', 'antimonio', [2]]
+      ];
+
+      lanthanideActinideHydrides.forEach(([sym, nameIt, oxList]) => {
+        oxList.forEach(ox => {
+          const f = `${sym}H${ox > 1 ? ox : ''}`;
+          const pref = ox === 1 ? '' : ox === 2 ? 'Di' : ox === 3 ? 'Tri' : ox === 4 ? 'Tetra' : 'Esa';
+          const trad = `Idruro di ${nameIt}(${roman[ox]})`;
+          const iupac = `${pref}idruro di ${nameIt}`;
+          addMolecule('Idruri', f, trad, iupac.charAt(0).toUpperCase() + iupac.slice(1), `Idruro binario; ${sym} (+${ox}), H (-1)`);
+        });
+      });
+
+      // Idruri complessi M[BH4]n, M[AlH4]n, M[GaH4]n e idruri intermetallici noti fino a 250
+      const complexHydrideBases = [
+        ['BH4', 'Boroidruro', 'tetraidruroborato'],
+        ['AlH4', 'Alluminoidruro', 'tetraidruroalluminato'],
+        ['GaH4', 'Galloidruro', 'tetraidrurogallato']
+      ];
+      const hydrideMetals = [
+        ['Rb', 'rubidio', 1], ['Cs', 'cesio', 1], ['Cu', 'rame(I)', 1], ['Ag', 'argento', 1],
+        ['Be', 'berillio', 2], ['Sr', 'stronzio', 2], ['Ba', 'bario', 2], ['Zn', 'zinco', 2],
+        ['Cd', 'cadmio', 2], ['Fe', 'ferro(II)', 2], ['Co', 'cobalto(II)', 2], ['Ni', 'nichel(II)', 2],
+        ['Mn', 'manganese(II)', 2], ['Pb', 'piombo(II)', 2], ['Sn', 'stagno(II)', 2], ['Eu', 'europio(II)', 2],
+        ['Yb', 'itterbio(II)', 2], ['Al', 'alluminio', 3], ['Ga', 'gallio', 3], ['In', 'indio', 3],
+        ['Sc', 'scandio', 3], ['Y', 'ittrio', 3], ['La', 'lantanio', 3], ['Ce', 'cerio(III)', 3],
+        ['Ti', 'titanio(III)', 3], ['Cr', 'cromo(III)', 3], ['Zr', 'zirconio(IV)', 4], ['Hf', 'afnio(IV)', 4],
+        ['Th', 'torio(IV)', 4], ['U', 'uranio(IV)', 4]
+      ];
+
+      complexHydrideBases.forEach(([anion, tradPrefix, iupacName]) => {
+        hydrideMetals.forEach(([sym, nameIt, ox]) => {
+          if (classes.Idruri.length >= 250) return;
+          const f = ox === 1 ? `${sym}${anion}` : `${sym}(${anion})${ox}`;
+          const mult = ox === 1 ? '' : ox === 2 ? 'Bis' : ox === 3 ? 'Tris' : 'Tetrakis';
+          const trad = `${tradPrefix} di ${nameIt}`;
+          const iupac = ox === 1
+            ? `${iupacName.charAt(0).toUpperCase() + iupacName.slice(1)} di ${nameIt}`
+            : `${mult}(${iupacName}) di ${nameIt}`;
+          addMolecule('Idruri', f, trad, iupac, `Idruro complesso; ${sym} (+${ox}), H (-1)`);
+        });
+      });
+
+      // =========================================================================
+      // 4. OSSIACIDI (250 MOLECOLE: ossiacidi tradizionali, meta/piro/orto, tio/perosso)
+      // =========================================================================
+      const curatedOxyacids = [
+        ['H2CO3', 'Acido carbonico', 'Acido triossocarbonico(IV)', 'C (+4); anidride CO2 + H2O'],
+        ['HCOOH', 'Acido formico (metanoico)', 'Acido metanoico', 'Ossiacido organico semplice; C (+2)'],
+        ['H2C2O4', 'Acido ossalico', 'Acido etandioico', 'Acido bicarbossilico; C (+3)'],
+        ['HNO3', 'Acido nitrico', 'Acido triossonitrico(V)', 'N (+5); anidride N2O5 + H2O'],
+        ['HNO2', 'Acido nitroso', 'Acido diossonitrico(III)', 'N (+3); anidride N2O3 + H2O'],
+        ['H2N2O2', 'Acido iponitroso', 'Acido diossodinitrico(I)', 'N (+1); anidride N2O + H2O'],
+        ['HNO4', 'Acido perossinitrico', 'Acido perossimononitrico', 'N (+5) con ponte perossidico'],
+        ['HNO', 'Acido nitrossilico', 'Ossoazanolo', 'N (+1) monomero'],
+        ['H2SO4', 'Acido solforico', 'Acido tetraossosolforico(VI)', 'S (+6); anidride SO3 + H2O'],
+        ['H2SO3', 'Acido solforoso', 'Acido triossosolforico(IV)', 'S (+4); anidride SO2 + H2O'],
+        ['H2SO2', 'Acido iposolforoso (solfossilico)', 'Acido diossosolforico(II)', 'S (+2)'],
+        ['H2S2O7', 'Acido disolforico (pirosolforico / oleum)', 'Acido eptaossodisolforico(VI)', 'S (+6); 2 H2SO4 - H2O'],
+        ['H2S2O5', 'Acido disolforoso (pirosolforoso)', 'Acido pentaossodisolforico(IV)', 'S (+4); 2 H2SO3 - H2O'],
+        ['H2S2O3', 'Acido tiosolforico', 'Acido triossotiosolforico(VI)', 'Uno S sostituisce un O in H2SO4'],
+        ['H2S2O4', 'Acido ditionoso (idrosolforoso)', 'Acido tetraossodisolforico(III)', 'S (+3) con legame S-S'],
+        ['H2S2O6', 'Acido ditionico', 'Acido esaossodisolforico(V)', 'S (+5) con legame S-S'],
+        ['H2SO5', 'Acido perossimonosolforico (di Caro)', 'Acido perossotetraossosolforico(VI)', 'S (+6) con un gruppo -O-O-'],
+        ['H2S2O8', 'Acido perossidisolforico (di Marshall)', 'Acido perossoesaossodisolforico(VI)', 'S (+6) con ponte perossidico centrale'],
+        ['H2S3O6', 'Acido tritionico', 'Acido esaossotrisolforico', 'Acido politionico n=3'],
+        ['H2S4O6', 'Acido tetrationico', 'Acido esaossotetrasolforico', 'Acido politionico n=4'],
+        ['H2S5O6', 'Acido pentationico', 'Acido esaossopentasolforico', 'Acido politionico n=5'],
+        ['H3PO4', 'Acido fosforico (ortofosforico)', 'Acido tetraossofosforico(V)', 'P (+5); P2O5 + 3 H2O'],
+        ['HPO3', 'Acido metafosforico', 'Acido triossofosforico(V)', 'P (+5); P2O5 + H2O'],
+        ['H4P2O7', 'Acido pirofosforico (difosforico)', 'Acido eptaossodifosforico(V)', 'P (+5); P2O5 + 2 H2O'],
+        ['H3PO3', 'Acido fosforoso (ortofosforoso)', 'Acido triossofosforico(III)', 'P (+3); P2O3 + 3 H2O (diprotico)'],
+        ['HPO2', 'Acido metafosforoso', 'Acido diossofosforico(III)', 'P (+3); P2O3 + H2O'],
+        ['H4P2O5', 'Acido pirofosforoso (difosforoso)', 'Acido pentaossodifosforico(III)', 'P (+3); P2O3 + 2 H2O'],
+        ['H3PO2', 'Acido ipofosforoso (fosfinico)', 'Acido diossofosforico(I)', 'P (+1); monoprotico HPH2O2'],
+        ['H4P2O6', 'Acido ipofosforico', 'Acido esaossodifosforico(IV)', 'P (+4) con legame diretto P-P'],
+        ['H3PO5', 'Acido perossimonofosforico', 'Acido perossotetraossofosforico(V)', 'P (+5) con gruppo -O-O-'],
+        ['H4P2O8', 'Acido perossidifosforico', 'Acido perossoesaossodifosforico(V)', 'P (+5) con ponte perossidico'],
+        ['H5P3O10', 'Acido trifosforico', 'Acido decaossotrifosforico(V)', 'P (+5) condensato trimero'],
+        ['HClO', 'Acido ipocloroso', 'Acido monossoclorico(I)', 'Cl (+1); Cl2O + H2O'],
+        ['HClO2', 'Acido cloroso', 'Acido diossoclorico(III)', 'Cl (+3); Cl2O3 + H2O'],
+        ['HClO3', 'Acido clorico', 'Acido triossoclorico(V)', 'Cl (+5); Cl2O5 + H2O'],
+        ['HClO4', 'Acido perclorico', 'Acido tetraossoclorico(VII)', 'Cl (+7); Cl2O7 + H2O'],
+        ['HBrO', 'Acido ipobromoso', 'Acido monossobromico(I)', 'Br (+1); Br2O + H2O'],
+        ['HBrO2', 'Acido bromoso', 'Acido diossobromico(III)', 'Br (+3); Br2O3 + H2O'],
+        ['HBrO3', 'Acido bromico', 'Acido triossobromico(V)', 'Br (+5); Br2O5 + H2O'],
+        ['HBrO4', 'Acido perbromico', 'Acido tetraossobromico(VII)', 'Br (+7); Br2O7 + H2O'],
+        ['HIO', 'Acido ipoiodoso', 'Acido monossoiodico(I)', 'I (+1); I2O + H2O'],
+        ['HIO2', 'Acido iodoso', 'Acido diossoiodico(III)', 'I (+3); I2O3 + H2O'],
+        ['HIO3', 'Acido iodico', 'Acido triossoiodico(V)', 'I (+5); I2O5 + H2O'],
+        ['HIO4', 'Acido periodico (metaperiodico)', 'Acido tetraossoiodico(VII)', 'I (+7); I2O7 + H2O'],
+        ['H5IO6', 'Acido ortoperiodico (paraperiodico)', 'Acido esaossoiodico(VII)', 'I (+7); I2O7 + 5 H2O'],
+        ['H4I2O9', 'Acido mesoperiodico (diperiodico)', 'Acido nonaossodiiodico(VII)', 'I (+7); I2O7 + 2 H2O'],
+        ['HFO', 'Acido ipofluoroso', 'Acido monossofluorico(I)', 'Unico ossiacido del fluoro; F (-1), O (0), H (+1)'],
+        ['H3BO3', 'Acido borico (ortoborico)', 'Acido triossoborico(III)', 'B (+3); B2O3 + 3 H2O'],
+        ['HBO2', 'Acido metaborico', 'Acido diossoborico(III)', 'B (+3); B2O3 + H2O'],
+        ['H2B4O7', 'Acido tetraborico (piroborico)', 'Acido eptaossotetraborico(III)', 'B (+3); 2 B2O3 + H2O'],
+        ['H4SiO4', 'Acido ortosilicico', 'Acido tetraossosilicico(IV)', 'Si (+4); SiO2 + 2 H2O'],
+        ['H2SiO3', 'Acido metasilicico (silicico)', 'Acido triossosilicico(IV)', 'Si (+4); SiO2 + H2O'],
+        ['H6Si2O7', 'Acido pirosilicico (disilicico)', 'Acido eptaossodisilicico(IV)', 'Si (+4); 2 SiO2 + 3 H2O'],
+        ['H2Si2O5', 'Acido disilicico lamellare', 'Acido pentaossodisilicico(IV)', 'Si (+4); 2 SiO2 + H2O'],
+        ['H3AsO4', 'Acido arsenico (ortoarsenico)', 'Acido tetraossoarsenico(V)', 'As (+5); As2O5 + 3 H2O'],
+        ['HAsO3', 'Acido metaarsenico', 'Acido triossoarsenico(V)', 'As (+5); As2O5 + H2O'],
+        ['H4As2O7', 'Acido piroarsenico', 'Acido eptaossodiarsenico(V)', 'As (+5); As2O5 + 2 H2O'],
+        ['H3AsO3', 'Acido arsenioso (ortoarsenioso)', 'Acido triossoarsenico(III)', 'As (+3); As2O3 + 3 H2O'],
+        ['HAsO2', 'Acido metaarsenioso', 'Acido diossoarsenico(III)', 'As (+3); As2O3 + H2O'],
+        ['H3SbO4', 'Acido antimonico (ortoantimonico)', 'Acido tetraossoantimonico(V)', 'Sb (+5); Sb2O5 + 3 H2O'],
+        ['HSbO3', 'Acido metaantimonico', 'Acido triossoantimonico(V)', 'Sb (+5); Sb2O5 + H2O'],
+        ['H3SbO3', 'Acido antimonioso', 'Acido triossoantimonico(III)', 'Sb (+3); Sb2O3 + 3 H2O'],
+        ['HSbO2', 'Acido metaantimonioso', 'Acido diossoantimonico(III)', 'Sb (+3); Sb2O3 + H2O'],
+        ['H2SeO4', 'Acido selenico', 'Acido tetraossoselenico(VI)', 'Se (+6); SeO3 + H2O'],
+        ['H2SeO3', 'Acido selenioso', 'Acido triossoselenico(IV)', 'Se (+4); SeO2 + H2O'],
+        ['H2Se2O7', 'Acido diselenico', 'Acido eptaossodiselenico(VI)', 'Se (+6); 2 SeO3 + H2O'],
+        ['H2TeO4', 'Acido metatellurico', 'Acido tetraossotellurico(VI)', 'Te (+6); TeO3 + H2O'],
+        ['H6TeO6', 'Acido ortotellurico (tellurico)', 'Acido esaossotellurico(VI)', 'Te (+6); TeO3 + 3 H2O'],
+        ['H2TeO3', 'Acido telluroso', 'Acido triossotellurico(IV)', 'Te (+4); TeO2 + H2O'],
+        ['H2CrO4', 'Acido cromico', 'Acido tetraossocromico(VI)', 'Cr (+6); CrO3 + H2O'],
+        ['H2Cr2O7', 'Acido dicromico', 'Acido eptaossodicromico(VI)', 'Cr (+6); 2 CrO3 + H2O'],
+        ['H2Cr3O10', 'Acido tricromico', 'Acido decaossotricromico(VI)', 'Cr (+6) policromato'],
+        ['H2Cr4O13', 'Acido tetracromico', 'Acido tridecaossotetracromico(VI)', 'Cr (+6) policromato'],
+        ['H2MnO4', 'Acido manganico', 'Acido tetraossomanganico(VI)', 'Mn (+6); MnO3 + H2O'],
+        ['HMnO4', 'Acido permanganico', 'Acido tetraossomanganico(VII)', 'Mn (+7); Mn2O7 + H2O'],
+        ['H3VO4', 'Acido ortovanadico', 'Acido tetraossovanadico(V)', 'V (+5); V2O5 + 3 H2O'],
+        ['HVO3', 'Acido metavanadico', 'Acido triossovanadico(V)', 'V (+5); V2O5 + H2O'],
+        ['H4V2O7', 'Acido pirovanadico', 'Acido eptaossodivanadico(V)', 'V (+5); V2O5 + 2 H2O'],
+        ['H2MoO4', 'Acido molibdico', 'Acido tetraossomolibdico(VI)', 'Mo (+6); MoO3 + H2O'],
+        ['H2Mo2O7', 'Acido dimolibdico', 'Acido eptaossodimolibdico(VI)', 'Mo (+6); 2 MoO3 + H2O'],
+        ['H2WO4', 'Acido tungstico', 'Acido tetraossotungstico(VI)', 'W (+6); WO3 + H2O'],
+        ['H2W2O7', 'Acido ditungstico', 'Acido eptaossoditungstico(VI)', 'W (+6); 2 WO3 + H2O'],
+        ['H4TiO4', 'Acido ortotitanico', 'Acido tetraossotitanico(IV)', 'Ti (+4); TiO2 + 2 H2O'],
+        ['H2TiO3', 'Acido metatitanico', 'Acido triossotitanico(IV)', 'Ti (+4); TiO2 + H2O'],
+        ['H4ZrO4', 'Acido ortozirconico', 'Acido tetraossozirconico(IV)', 'Zr (+4); ZrO2 + 2 H2O'],
+        ['H2ZrO3', 'Acido metazirconico', 'Acido triossozirconico(IV)', 'Zr (+4); ZrO2 + H2O'],
+        ['H4GeO4', 'Acido ortogermanico', 'Acido tetraossogermanico(IV)', 'Ge (+4); GeO2 + 2 H2O'],
+        ['H2GeO3', 'Acido metagermanico', 'Acido triossogermanico(IV)', 'Ge (+4); GeO2 + H2O'],
+        ['H2SnO3', 'Acido metastannico (stannico)', 'Acido triossostannico(IV)', 'Sn (+4); SnO2 + H2O'],
+        ['H4SnO4', 'Acido ortostannico', 'Acido tetraossostannico(IV)', 'Sn (+4); SnO2 + 2 H2O'],
+        ['H2SnO2', 'Acido stannoso', 'Acido diossostannico(II)', 'Sn (+2); SnO + H2O'],
+        ['H2PbO3', 'Acido metapiombico', 'Acido triossopiombico(IV)', 'Pb (+4); PbO2 + H2O'],
+        ['H4PbO4', 'Acido ortopiombico', 'Acido tetraossopiombico(IV)', 'Pb (+4); PbO2 + 2 H2O'],
+        ['H2PbO2', 'Acido piomboso', 'Acido diossopiombico(II)', 'Pb (+2); PbO + H2O'],
+        ['H3AlO3', 'Acido alluminico', 'Acido triossoalluminico(III)', 'Forma acida di Al(OH)3; Al (+3)'],
+        ['HAlO2', 'Acido metaalluminico', 'Acido diossoalluminico(III)', 'Al (+3); Al2O3 + H2O'],
+        ['H2ZnO2', 'Acido zincico', 'Acido diossozincico(II)', 'Forma acida di Zn(OH)2; Zn (+2)'],
+        ['H2BeO2', 'Acido berillico', 'Acido diossoberillico(II)', 'Forma acida di Be(OH)2; Be (+2)'],
+        ['HReO4', 'Acido perrenico', 'Acido tetraossorenico(VII)', 'Re (+7); Re2O7 + H2O'],
+        ['H2ReO4', 'Acido renico', 'Acido tetraossorenico(VI)', 'Re (+6); ReO3 + H2O'],
+        ['HTcO4', 'Acido pertecnetico', 'Acido tetraossotecnetico(VII)', 'Tc (+7); Tc2O7 + H2O'],
+        ['H2OsO4', 'Acido osmico', 'Acido tetraossoosmico(VI)', 'Os (+6)'],
+        ['H2RuO4', 'Acido rutenico', 'Acido tetraossorutenico(VI)', 'Ru (+6)'],
+        ['HRuO4', 'Acido perrutenico', 'Acido tetraossorutenico(VII)', 'Ru (+7)'],
+        ['H2FeO4', 'Acido ferrico', 'Acido tetraossoferrico(VI)', 'Fe (+6) stato esavalente'],
+        ['H3NbO4', 'Acido ortoniobico', 'Acido tetraossoniobico(V)', 'Nb (+5); Nb2O5 + 3 H2O'],
+        ['HNbO3', 'Acido metaniobico', 'Acido triossoniobico(V)', 'Nb (+5); Nb2O5 + H2O'],
+        ['H3TaO4', 'Acido ortotantalico', 'Acido tetraossotantalico(V)', 'Ta (+5); Ta2O5 + 3 H2O'],
+        ['HTaO3', 'Acido metatantalico', 'Acido triossotantalico(V)', 'Ta (+5); Ta2O5 + H2O'],
+        ['H3BiO4', 'Acido bismutico', 'Acido tetraossobismutico(V)', 'Bi (+5); Bi2O5 + 3 H2O'],
+        ['HBiO3', 'Acido metabismutico', 'Acido triossobismutico(V)', 'Bi (+5); Bi2O5 + H2O'],
+        ['HOCN', 'Acido cianico', 'Idrogeno(nitridoossocarbonato)', 'Isomero di HNCO; C (+4)'],
+        ['HNCO', 'Acido isocianico', 'Idrogeno(ossidonitridocarbonato)', 'Isomero stabile; C (+4)'],
+        ['HCNO', 'Acido fulminico', 'Idrogeno(carbidonitridoossidato)', 'Isomero esplosivo; C (+2)'],
+        ['H4XeO6', 'Acido perxenico', 'Acido esaossoxenico(VIII)', 'Xe (+8); XeO4 + 2 H2O'],
+        ['H2XeO4', 'Acido xenico', 'Acido tetraossoxenico(VI)', 'Xe (+6); XeO3 + H2O'],
+        ['H2PoO4', 'Acido polonico', 'Acido tetraossopolonico(VI)', 'Po (+6); PoO3 + H2O'],
+        ['H2PoO3', 'Acido polonioso', 'Acido triossopolonico(IV)', 'Po (+4); PoO2 + H2O'],
+        ['HAtO', 'Acido ipoastatoso', 'Acido monossoastatico(I)', 'At (+1)'],
+        ['HAtO3', 'Acido astatico', 'Acido triossoastatico(V)', 'At (+5)'],
+        ['HAtO4', 'Acido perastatico', 'Acido tetraossoastatico(VII)', 'At (+7)']
+      ];
+
+      curatedOxyacids.forEach(item => addMolecule('Ossiacidi', ...item));
+
+      // Generazione sistematica di tio-ossiacidi, perosso-ossiacidi, alo-ossiacidi e poliossiacidi fino a 250
+      const thioAndPeroxoDerivatives = [
+        ['H2CS3', 'Acido tritiocarbonico', 'Acido tritiocarbonico(IV)', 'C (+4) con 3 atomi di S al posto di O'],
+        ['H2CO2S', 'Acido monotiocarbonico', 'Acido diossotiocarbonico(IV)', 'C (+4) con 1 S al posto di O'],
+        ['H2COS2', 'Acido ditiocarbonico', 'Acido ossoditiocarbonico(IV)', 'C (+4) con 2 S al posto di O'],
+        ['H3PO3S', 'Acido monotiofosforico', 'Acido triossotiofosforico(V)', 'P (+5) con 1 S al posto di O'],
+        ['H3PO2S2', 'Acido ditiofosforico', 'Acido diossoditiofosforico(V)', 'P (+5) con 2 S al posto di O'],
+        ['H3POS3', 'Acido tritiofosforico', 'Acido ossotritiofosforico(V)', 'P (+5) con 3 S al posto di O'],
+        ['H3PS4', 'Acido tetratiofosforico', 'Acido tetratiofosforico(V)', 'P (+5) con 4 S al posto di O'],
+        ['H3AsO3S', 'Acido monotioarsenico', 'Acido triossotioarsenico(V)', 'As (+5) con 1 S al posto di O'],
+        ['H3AsO2S2', 'Acido ditioarsenico', 'Acido diossoditioarsenico(V)', 'As (+5) con 2 S al posto di O'],
+        ['H3AsOS3', 'Acido tritioarsenico', 'Acido ossotritioarsenico(V)', 'As (+5) con 3 S al posto di O'],
+        ['H3AsS4', 'Acido tetratioarsenico', 'Acido tetratioarsenico(V)', 'As (+5) con 4 S al posto di O'],
+        ['H2S6O6', 'Acido esationico', 'Acido esaossoesasolforico', 'Acido politionico n=6'],
+        ['H2S7O6', 'Acido eptationico', 'Acido esaossoeptasolforico', 'Acido politionico n=7'],
+        ['H2S8O6', 'Acido ottationico', 'Acido esaossoottasolforico', 'Acido politionico n=8'],
+        ['H2S3O10', 'Acido trisolforico', 'Acido decaossotrisolforico(VI)', 'S (+6); 3 SO3 + H2O'],
+        ['H2S4O13', 'Acido tetrasolforico', 'Acido tridecaossotetrasolforico(VI)', 'S (+6); 4 SO3 + H2O'],
+        ['H6P4O13', 'Acido tetrafosforico', 'Acido tridecaossotetrafosforico(V)', 'P (+5) condensato tetramero'],
+        ['H7P5O16', 'Acido pentafosforico', 'Acido esadecaossopentafosforico(V)', 'P (+5) condensato pentamero'],
+        ['H3P3O9', 'Acido trimetafosforico', 'Acido nonaossotrifosforico(V)', 'P (+5) ciclico trimero'],
+        ['H4P4O12', 'Acido tetrametafosforico', 'Acido dodecaossotetrafosforico(V)', 'P (+5) ciclico tetramero'],
+        ['H2CO4', 'Acido perossimonocarbonico', 'Acido perossotriossocarbonico(IV)', 'C (+4) con ponte perossidico'],
+        ['H2C2O6', 'Acido perossidicarbonico', 'Acido perossotetraossodicarbonico(IV)', 'C (+4) dimero perossidico'],
+        ['H2CrO5', 'Acido perossicromico', 'Acido ossodiperossocromico(VI)', 'Cr (+6) con gruppi perosso'],
+        ['H3CrO8', 'Acido tetraperossocromico', 'Acido tetraperossocromico(V)', 'Cr (+5) con 4 gruppi perosso'],
+        ['H2MoO5', 'Acido perossimolibdico', 'Acido perossotetraossomolibdico(VI)', 'Mo (+6) con ponte perossidico'],
+        ['H2WO5', 'Acido perossitungstico', 'Acido perossotetraossotungstico(VI)', 'W (+6) con ponte perossidico'],
+        ['H3VO5', 'Acido perossivanadico', 'Acido perossotetraossovanadico(V)', 'V (+5) con ponte perossidico'],
+        ['H2SeO5', 'Acido perossimonoselenico', 'Acido perossotetraossoselenico(VI)', 'Se (+6) con ponte perossidico'],
+        ['H2Se2O8', 'Acido perossidiselenico', 'Acido perossoesaossodiselenico(VI)', 'Se (+6) dimero perossidico'],
+        ['H3BO4', 'Acido perossoborico', 'Acido perossotriossoborico(III)', 'B (+3) con gruppo perosso'],
+        ['H2B4O8', 'Acido perossotetraborico', 'Acido perossoeptaossotetraborico(III)', 'B (+3) condensato perossidico'],
+        ['HSO3F', 'Acido fluorosolforico', 'Acido fluorotriossozolforico(VI)', 'S (+6); derivato alogenato di H2SO4'],
+        ['HSO3Cl', 'Acido clorosolforico', 'Acido clorotriossozolforico(VI)', 'S (+6); derivato clorurato di H2SO4'],
+        ['HSO3Br', 'Acido bromosolforico', 'Acido bromotriossozolforico(VI)', 'S (+6); derivato bromurato di H2SO4'],
+        ['H2PO3F', 'Acido monofluorofosforico', 'Acido fluorotriossofosforico(V)', 'P (+5); derivato fluorurato di H3PO4'],
+        ['HPO2F2', 'Acido difluorofosforico', 'Acido difluorodiossofosforico(V)', 'P (+5); derivato bifluorurato di H3PO4'],
+        ['H2PO3Cl', 'Acido monoclorofosforico', 'Acido clorotriossofosforico(V)', 'P (+5); derivato clorurato di H3PO4'],
+        ['HPO2Cl2', 'Acido diclorofosforico', 'Acido diclorodiossofosforico(V)', 'P (+5); derivato biclorurato di H3PO4'],
+        ['HSO3NH2', 'Acido solfammico (ammidosolforico)', 'Acido ammidotriossozolforico(VI)', 'S (+6); gruppo -NH2 al posto di -OH'],
+        ['H2PO3NH2', 'Acido fosforammidico', 'Acido ammidotriossofosforico(V)', 'P (+5); gruppo -NH2 al posto di -OH'],
+        ['HPO2(NH2)2', 'Acido fosforodiammidico', 'Acido diammidodiossofosforico(V)', 'P (+5); due gruppi -NH2'],
+        ['H4Si3O8', 'Acido trisilicico', 'Acido ottaossotrisilicico(IV)', 'Si (+4); 3 SiO2 + 2 H2O'],
+        ['H6Si4O11', 'Acido tetrasilicico', 'Acido undecaossotetrasilicico(IV)', 'Si (+4); 4 SiO2 + 3 H2O'],
+        ['H8Si3O10', 'Acido ortotrisilicico', 'Acido decaossotrisilicico(IV)', 'Si (+4); 3 SiO2 + 4 H2O'],
+        ['H4B2O5', 'Acido diborico', 'Acido pentaossodiborico(III)', 'B (+3); B2O3 + 2 H2O'],
+        ['H6B4O9', 'Acido esaidrotetraborico', 'Acido nonaossotetraborico(III)', 'B (+3); 2 B2O3 + 3 H2O'],
+        ['H3B3O6', 'Acido trimetaborico', 'Acido esaossotriborico(III)', 'B (+3) ciclico trimero'],
+        ['H5B3O7', 'Acido triborico', 'Acido eptaossotriborico(III)', 'B (+3) condensato'],
+        ['H3GaO3', 'Acido gallico inorganico', 'Acido triossogallico(III)', 'Forma acida di Ga(OH)3; Ga (+3)'],
+        ['HGaO2', 'Acido metagallico', 'Acido diossogallico(III)', 'Ga (+3); Ga2O3 + H2O'],
+        ['H3InO3', 'Acido indico', 'Acido triossoindico(III)', 'Forma acida di In(OH)3; In (+3)'],
+        ['H3ScO3', 'Acido scandico', 'Acido triossoscandico(III)', 'Forma acida di Sc(OH)3; Sc (+3)'],
+        ['H4HfO4', 'Acido ortoafnico', 'Acido tetraossoafnico(IV)', 'Hf (+4); HfO2 + 2 H2O'],
+        ['H2HfO3', 'Acido metaafnico', 'Acido triossoafnico(IV)', 'Hf (+4); HfO2 + H2O'],
+        ['H4ThO4', 'Acido ortotorico', 'Acido tetraossotorico(IV)', 'Th (+4); ThO2 + 2 H2O'],
+        ['H2ThO3', 'Acido metatorico', 'Acido triossotorico(IV)', 'Th (+4); ThO2 + H2O'],
+        ['H4CeO4', 'Acido ortocerico', 'Acido tetraossocerico(IV)', 'Ce (+4); CeO2 + 2 H2O'],
+        ['H2CeO3', 'Acido metacerico', 'Acido triossocerico(IV)', 'Ce (+4); CeO2 + H2O'],
+        ['H2UO4', 'Acido uranico', 'Acido tetraossouranico(VI)', 'U (+6); UO3 + H2O'],
+        ['H2U2O7', 'Acido diuranico (pirouranico)', 'Acido eptaossodiuranico(VI)', 'U (+6); 2 UO3 + H2O'],
+        ['H4UO5', 'Acido ortouranico', 'Acido pentaossouranico(VI)', 'U (+6); UO3 + 2 H2O'],
+        ['H2NpO4', 'Acido nettunico', 'Acido tetraossonettunico(VI)', 'Np (+6); NpO3 + H2O'],
+        ['H2PuO4', 'Acido plutonico', 'Acido tetraossoplutonico(VI)', 'Pu (+6); PuO3 + H2O'],
+        ['H2IrO4', 'Acido iridico', 'Acido tetraossoiridico(VI)', 'Ir (+6)'],
+        ['H2PtO3', 'Acido platinico', 'Acido triossoplatinico(IV)', 'Pt (+4); PtO2 + H2O'],
+        ['H2Pt(OH)6', 'Acido esaidrossoplatinico(IV)', 'Diidrogeno(esaidrossoplatinato)', 'Pt (+4) forma idrata di H2PtO3'],
+        ['H2PdO3', 'Acido palladico', 'Acido triossopalladico(IV)', 'Pd (+4); PdO2 + H2O'],
+        ['HAuO2', 'Acido aurico (metaaurico)', 'Acido diossoaurico(III)', 'Au (+3); Au2O3 + H2O'],
+        ['H3AuO3', 'Acido ortoaurico', 'Acido triossoaurico(III)', 'Au (+3); Au2O3 + 3 H2O'],
+        ['H2CuO2', 'Acido rameico', 'Acido diossorameico(II)', 'Forma anfotera di Cu(OH)2; Cu (+2)'],
+        ['H2CdO2', 'Acido cadmico', 'Acido diossocadmico(II)', 'Cd (+2)'],
+        ['H2HgO2', 'Acido mercurico', 'Acido diossomercurico(II)', 'Hg (+2)'],
+        ['H2CoO2', 'Acido cobaltoso', 'Acido diossocobaltoso(II)', 'Co (+2)'],
+        ['H2NiO2', 'Acido nicheloso', 'Acido diossonicheloso(II)', 'Ni (+2)'],
+        ['H2MnO2', 'Acido manganoso', 'Acido diossomanganoso(II)', 'Mn (+2)'],
+        ['H2MnO3', 'Acido manganitoso', 'Acido triossomanganico(IV)', 'Mn (+4); MnO2 + H2O'],
+        ['H4MnO4', 'Acido ortomanganitoso', 'Acido tetraossomanganico(IV)', 'Mn (+4); MnO2 + 2 H2O'],
+        ['H3CrO3', 'Acido cromoso', 'Acido triossocromico(III)', 'Forma anfotera di Cr(OH)3; Cr (+3)'],
+        ['HCrO2', 'Acido metacromoso', 'Acido diossocromico(III)', 'Cr (+3); Cr2O3 + H2O'],
+        ['H3FeO3', 'Acido ferroso-ferrico (ortoferroso)', 'Acido triossoferrico(III)', 'Forma anfotera di Fe(OH)3; Fe (+3)'],
+        ['HFeO2', 'Acido metaferrico', 'Acido diossoferrico(III)', 'Fe (+3); Fe2O3 + H2O'],
+        ['H2FeO2', 'Acido ipoferroso', 'Acido diossoferrico(II)', 'Fe (+2)'],
+        ['H2VO3', 'Acido vanaditoso', 'Acido triossovanadico(IV)', 'V (+4); VO2 + H2O'],
+        ['H3VO3', 'Acido vanadoso', 'Acido triossovanadico(III)', 'V (+3); V2O3 + 3 H2O'],
+        ['HVO2', 'Acido metavanadoso', 'Acido diossovanadico(III)', 'V (+3); V2O3 + H2O'],
+        ['H2Mo3O10', 'Acido trimolibdico', 'Acido decaossotrimolibdico(VI)', 'Mo (+6) polimolibdato'],
+        ['H2Mo4O13', 'Acido tetramolibdico', 'Acido tridecaossotetramolibdico(VI)', 'Mo (+6) polimolibdato'],
+        ['H2W3O10', 'Acido tritungstico', 'Acido decaossotritungstico(VI)', 'W (+6) politungstato'],
+        ['H2W4O13', 'Acido tetratungstico', 'Acido tridecaossotetratungstico(VI)', 'W (+6) politungstato'],
+        ['H6W12O39', 'Acido metatungstico', 'Acido enneatriacontaossododecatungstico', 'W (+6) isopoliacido'],
+        ['H10W12O41', 'Acido paratungstico', 'Acido entetracontaossododecatungstico', 'W (+6) isopoliacido'],
+        ['H3PW12O40', 'Acido fosfotungstico', 'Acido tetracontaossododecatungstofosforico', 'Eteropoliacido di Keggin'],
+        ['H3PMo12O40', 'Acido fosfomolibdico', 'Acido tetracontaossododecamolibdofosforico', 'Eteropoliacido di Keggin'],
+        ['H4SiW12O40', 'Acido silicotungstico', 'Acido tetracontaossododecatungstosilicico', 'Eteropoliacido di Keggin'],
+        ['H4SiMo12O40', 'Acido silicomolibdico', 'Acido tetracontaossododecamolibdosilicico', 'Eteropoliacido di Keggin'],
+        ['H4As2O5', 'Acido piroarsenioso', 'Acido pentaossodiarsenico(III)', 'As (+3); As2O3 + 2 H2O'],
+        ['H4Sb2O7', 'Acido piroantimonico', 'Acido eptaossodiantimonico(V)', 'Sb (+5); Sb2O5 + 2 H2O'],
+        ['H4Sb2O5', 'Acido piroantimonioso', 'Acido pentaossodiantimonico(III)', 'Sb (+3); Sb2O3 + 2 H2O'],
+        ['H2Se2O5', 'Acido diselenioso', 'Acido pentaossodiselenico(IV)', 'Se (+4); 2 SeO2 + H2O'],
+        ['H2Te2O5', 'Acido ditelluroso', 'Acido pentaossoditellurico(IV)', 'Te (+4); 2 TeO2 + H2O'],
+        ['H2Te2O7', 'Acido ditellurico', 'Acido eptaossoditellurico(VI)', 'Te (+6); 2 TeO3 + H2O'],
+        ['H2N2O3', 'Acido ossiiponitroso (triossodinitrico)', 'Acido triossodinitrico(II)', 'N (+2)'],
+        ['H2NO2', 'Acido idronitroso', 'Acido diossonitrico(II)', 'N (+2)'],
+        ['H3NO4', 'Acido ortonitrico', 'Acido tetraossonitrico(V)', 'N (+5) forma idrata teorica'],
+        ['H3ClO4', 'Acido ortoclorico', 'Acido tetraossoclorico(V)', 'Cl (+5) forma idrata'],
+        ['H5ClO6', 'Acido ortoperclorico', 'Acido esaossoclorico(VII)', 'Cl (+7) forma idrata'],
+        ['H5BrO6', 'Acido ortoperbromico', 'Acido esaossobromico(VII)', 'Br (+7) forma idrata'],
+        ['H3IO5', 'Acido mesoiodico', 'Acido pentaossoiodico(V)', 'I (+5); I2O5 + 3 H2O'],
+        ['H2I2O6', 'Acido diiodico', 'Acido esaossodiiodico(V)', 'I (+5) dimero'],
+        ['H2Br2O6', 'Acido dibromico', 'Acido esaossodibromico(V)', 'Br (+5) dimero'],
+        ['H2Cl2O6', 'Acido diclorico', 'Acido esaossodiclorico(V)', 'Cl (+5) dimero'],
+        ['H2SeO2', 'Acido iposelenioso', 'Acido diossoselenico(II)', 'Se (+2)'],
+        ['H2TeO2', 'Acido ipotelluroso', 'Acido diossotellurico(II)', 'Te (+2)'],
+        ['H2Ge2O5', 'Acido digermanico', 'Acido pentaossodigermanico(IV)', 'Ge (+4); 2 GeO2 + H2O'],
+        ['H6Ge2O7', 'Acido pirogermanico', 'Acido eptaossodigermanico(IV)', 'Ge (+4); 2 GeO2 + 3 H2O'],
+        ['H2Sn2O5', 'Acido distannico', 'Acido pentaossodistannico(IV)', 'Sn (+4); 2 SnO2 + H2O'],
+        ['H2Pb2O5', 'Acido dipiombico', 'Acido pentaossodipiombico(IV)', 'Pb (+4); 2 PbO2 + H2O'],
+        ['H2Ti2O5', 'Acido dititanico', 'Acido pentaossodititanico(IV)', 'Ti (+4); 2 TiO2 + H2O'],
+        ['H2Zr2O5', 'Acido dizirconico', 'Acido pentaossodizirconico(IV)', 'Zr (+4); 2 ZrO2 + H2O'],
+        ['H4Nb2O7', 'Acido pironiobico', 'Acido eptaossodiniobico(V)', 'Nb (+5); Nb2O5 + 2 H2O'],
+        ['H4Ta2O7', 'Acido pirotantalico', 'Acido eptaossoditantalico(V)', 'Ta (+5); Ta2O5 + 2 H2O'],
+        ['H2Re2O7', 'Acido direnico', 'Acido eptaossodirenico(VI)', 'Re (+6); 2 ReO3 + H2O'],
+        ['H2OsO5', 'Acido perossoosmico', 'Acido pentaossoosmico(VIII)', 'Os (+8); OsO4 + H2O'],
+        ['H2RuO5', 'Acido perossorutenico', 'Acido pentaossorutenico(VIII)', 'Ru (+8); RuO4 + H2O'],
+        ['H2SO3S', 'Acido tiosolforoso', 'Acido diossotiosolforico(IV)', 'S (+4) con 1 S sostitutivo'],
+        ['H2S2O2', 'Acido tiosolfossilico', 'Acido ossotiosolforico(II)', 'S (+2) con 1 S sostitutivo'],
+        ['H2S9O6', 'Acido nonationico', 'Acido esaossononasolforico', 'Acido politionico n=9'],
+        ['H2S10O6', 'Acido decationico', 'Acido esaossodecasolforico', 'Acido politionico n=10'],
+        ['H8P6O19', 'Acido esafosforico', 'Acido ennadecaossoesafosforico(V)', 'P (+5) condensato esamero'],
+        ['H5P5O15', 'Acido pentametafosforico', 'Acido pentadecaossopentafosforico(V)', 'P (+5) ciclico pentamero'],
+        ['H6P6O18', 'Acido esametafosforico', 'Acido ottadecaossoesafosforico(V)', 'P (+5) ciclico esamero'],
+        ['H4B4O8', 'Acido tetrametaborico', 'Acido ottaossotetraborico(III)', 'B (+3) ciclico tetramero'],
+        ['H2B2O4', 'Acido dimetaborico', 'Acido tetraossodiborico(III)', 'B (+3) dimero']
+      ];
+
+      thioAndPeroxoDerivatives.forEach(item => addMolecule('Ossiacidi', ...item));
+
+      const all = [
+        ...classes.Ossidi,
+        ...classes.Perossidi,
+        ...classes.Idruri,
+        ...classes.Ossiacidi
+      ];
+
+      return { classes, all };
+    })();
+
+    // =========================================================================
+    // STATO DELL'APPLICAZIONE
+    // =========================================================================
+    const state = {
+      direction: 'formulaToName', // 'formulaToName' | 'nameToFormula' | 'mixed'
+      answerMode: 'multiple',     // 'multiple' | 'input'
+      questionCount: 20,
+      selectedClasses: new Set(['Ossidi', 'Perossidi', 'Idruri', 'Ossiacidi']),
+      // Stato partita
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      correctCount: 0,
+      streak: 0,
+      bestStreak: 0,
+      answered: false,
+      history: [],
+      // Stato archivio
+      archiveClass: 'Tutte',
+      archivePage: 1,
+      archivePerPage: 25
+    };
+
+    // =========================================================================
+    // INIZIALIZZAZIONE UI & VERIFICA CONTEGGI
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const c = MOLECULE_DB.classes;
+      document.getElementById('stat-count-Ossidi').textContent = c.Ossidi.length;
+      document.getElementById('stat-count-Perossidi').textContent = c.Perossidi.length;
+      document.getElementById('stat-count-Idruri').textContent = c.Idruri.length;
+      document.getElementById('stat-count-Ossiacidi').textContent = c.Ossiacidi.length;
+      document.getElementById('header-db-count').textContent = `${MOLECULE_DB.all.length} / 1000 Molecole`;
+      document.getElementById('archive-total-badge').textContent = MOLECULE_DB.all.length;
+      document.getElementById('footer-integrity-check').textContent =
+        `Integrità DB: ${c.Ossidi.length} Ossidi + ${c.Perossidi.length} Perossidi + ${c.Idruri.length} Idruri + ${c.Ossiacidi.length} Ossiacidi = ${MOLECULE_DB.all.length}`;
+
+      // Invio da tastiera su input libero
+      const inputEl = document.getElementById('user-text-answer');
+      inputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (!state.answered) {
+            submitTextAnswer();
+          } else {
+            nextQuestion();
+          }
+        }
+      });
+
+      renderArchive();
+    });
+
+    // =========================================================================
+    // NAVIGAZIONE SCHEDE
+    // =========================================================================
+    function switchTab(tabName) {
+      ['play', 'archive', 'export'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const navBtn = document.getElementById(`nav-${t}`);
+        const mNavBtn = document.getElementById(`m-nav-${t}`);
+        if (t === tabName) {
+          sec.classList.remove('hidden');
+          if (navBtn) {
+            navBtn.classList.add('bg-blue-700', 'text-white', 'shadow-sm');
+            navBtn.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-slate-800');
+          }
+          if (mNavBtn) {
+            mNavBtn.classList.add('bg-blue-700', 'text-white');
+            mNavBtn.classList.remove('text-slate-300', 'hover:bg-slate-700');
+          }
+        } else {
+          sec.classList.add('hidden');
+          if (navBtn) {
+            navBtn.classList.remove('bg-blue-700', 'text-white', 'shadow-sm');
+            navBtn.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-slate-800');
+          }
+          if (mNavBtn) {
+            mNavBtn.classList.remove('bg-blue-700', 'text-white');
+            mNavBtn.classList.add('text-slate-300', 'hover:bg-slate-700');
+          }
+        }
+      });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // =========================================================================
+    // CONFIGURAZIONE GIOCO
+    // =========================================================================
+    function setDirection(dir) {
+      state.direction = dir;
+      ['formulaToName', 'nameToFormula', 'mixed'].forEach(d => {
+        const card = document.getElementById(`dir-${d}`);
+        const check = card.querySelector('span:last-child');
+        if (d === dir) {
+          card.classList.add('border-blue-700', 'bg-blue-50/60');
+          card.classList.remove('border-slate-200', 'bg-white');
+          check.classList.add('bg-blue-700', 'text-white');
+          check.classList.remove('border', 'border-slate-300', 'text-transparent');
+        } else {
+          card.classList.remove('border-blue-700', 'bg-blue-50/60');
+          card.classList.add('border-slate-200', 'bg-white');
+          check.classList.remove('bg-blue-700', 'text-white');
+          check.classList.add('border', 'border-slate-300', 'text-transparent');
+        }
+      });
+    }
+
+    function setAnswerMode(mode) {
+      state.answerMode = mode;
+      ['multiple', 'input'].forEach(m => {
+        const btn = document.getElementById(`mode-${m}`);
+        if (m === mode) {
+          btn.classList.add('border-blue-700', 'bg-blue-50/60');
+          btn.classList.remove('border-slate-200', 'bg-white');
+        } else {
+          btn.classList.remove('border-blue-700', 'bg-blue-50/60');
+          btn.classList.add('border-slate-200', 'bg-white');
+        }
+      });
+    }
+
+    function setQuestionCount(count) {
+      state.questionCount = count;
+      [10, 20, 50, 100].forEach(c => {
+        const btn = document.getElementById(`qcount-${c}`);
+        if (c === count) {
+          btn.classList.add('border-blue-700', 'bg-blue-50/60', 'text-blue-900');
+          btn.classList.remove('border-slate-200', 'text-slate-700');
+        } else {
+          btn.classList.remove('border-blue-700', 'bg-blue-50/60', 'text-blue-900');
+          btn.classList.add('border-slate-200', 'text-slate-700');
+        }
+      });
+    }
+
+    const classColorStyles = {
+      Ossidi: ['border-indigo-600', 'bg-indigo-50/70', 'text-indigo-950'],
+      Perossidi: ['border-cyan-600', 'bg-cyan-50/70', 'text-cyan-950'],
+      Idruri: ['border-emerald-600', 'bg-emerald-50/70', 'text-emerald-950'],
+      Ossiacidi: ['border-amber-600', 'bg-amber-50/70', 'text-amber-950']
+    };
+
+    function updateClassPillsUI() {
+      let activeTotal = 0;
+      ['Ossidi', 'Perossidi', 'Idruri', 'Ossiacidi'].forEach(cls => {
+        const pill = document.getElementById(`filter-${cls}`);
+        const active = state.selectedClasses.has(cls);
+        if (active) {
+          activeTotal += MOLECULE_DB.classes[cls].length;
+          pill.classList.add(...classColorStyles[cls]);
+          pill.classList.remove('border-slate-200', 'bg-white', 'text-slate-400', 'opacity-60');
+        } else {
+          pill.classList.remove(...classColorStyles[cls]);
+          pill.classList.add('border-slate-200', 'bg-white', 'text-slate-400', 'opacity-60');
+        }
+      });
+      document.getElementById('active-pool-count').textContent = activeTotal;
+      document.getElementById('filter-warning').classList.toggle('hidden', activeTotal > 0);
+    }
+
+    function toggleClassFilter(cls) {
+      if (state.selectedClasses.has(cls)) {
+        state.selectedClasses.delete(cls);
+      } else {
+        state.selectedClasses.add(cls);
+      }
+      updateClassPillsUI();
+    }
+
+    function toggleAllClasses() {
+      if (state.selectedClasses.size === 4) {
+        state.selectedClasses.clear();
+      } else {
+        state.selectedClasses = new Set(['Ossidi', 'Perossidi', 'Idruri', 'Ossiacidi']);
+      }
+      updateClassPillsUI();
+    }
+
+    // =========================================================================
+    // LOGICA DI GIOCO
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startGame() {
+      if (state.selectedClasses.size === 0) {
+        document.getElementById('filter-warning').classList.remove('hidden');
+        return;
+      }
+
+      let pool = [];
+      state.selectedClasses.forEach(cls => {
+        pool.push(...MOLECULE_DB.classes[cls]);
+      });
+
+      const shuffled = shuffleArray(pool);
+      const selected = shuffled.slice(0, Math.min(state.questionCount, shuffled.length));
+
+      state.questions = selected.map(mol => {
+        const qDir = state.direction === 'mixed'
+          ? (Math.random() < 0.5 ? 'formulaToName' : 'nameToFormula')
+          : state.direction;
+        return { molecule: mol, dir: qDir };
+      });
+
+      state.currentIndex = 0;
+      state.score = 0;
+      state.correctCount = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.history = [];
+
+      document.getElementById('setup-panel').classList.add('hidden');
+      document.getElementById('summary-panel').classList.add('hidden');
+      document.getElementById('game-panel').classList.remove('hidden');
+
+      updateLiveStats();
+      renderCurrentQuestion();
+    }
+
+    function quitGame() {
+      document.getElementById('game-panel').classList.add('hidden');
+      document.getElementById('summary-panel').classList.add('hidden');
+      document.getElementById('setup-panel').classList.remove('hidden');
+    }
+
+    function updateLiveStats() {
+      const total = state.questions.length;
+      const answeredCount = state.history.length;
+      const accuracy = answeredCount === 0 ? 100 : Math.round((state.correctCount / answeredCount) * 100);
+
+      document.getElementById('q-current').textContent = Math.min(state.currentIndex + 1, total);
+      document.getElementById('q-total').textContent = total;
+      document.getElementById('live-score').textContent = state.score;
+      document.getElementById('live-streak').textContent = `${state.streak} 🔥`;
+      document.getElementById('live-accuracy').textContent = `${accuracy}%`;
+
+      const pct = Math.round(((state.currentIndex + (state.answered ? 1 : 0)) / total) * 100);
+      document.getElementById('progress-bar').style.width = `${Math.max(4, pct)}%`;
+    }
+
+    const badgeThemes = {
+      Ossidi: 'bg-indigo-100 text-indigo-800 border border-indigo-200',
+      Perossidi: 'bg-cyan-100 text-cyan-800 border border-cyan-200',
+      Idruri: 'bg-emerald-100 text-emerald-800 border border-emerald-200',
+      Ossiacidi: 'bg-amber-100 text-amber-800 border border-amber-200'
+    };
+
+    function renderCurrentQuestion() {
+      state.answered = false;
+      const item = state.questions[state.currentIndex];
+      const mol = item.molecule;
+
+      // Reset feedback box
+      const fbBox = document.getElementById('feedback-box');
+      fbBox.classList.add('hidden');
+
+      // Badge classe e direzione
+      const classBadge = document.getElementById('q-class-badge');
+      classBadge.textContent = mol.classe;
+      classBadge.className = `px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${badgeThemes[mol.classe]}`;
+
+      const dirBadge = document.getElementById('q-direction-badge');
+      const instrEl = document.getElementById('q-instruction');
+      const promptEl = document.getElementById('q-prompt');
+      const subhintEl = document.getElementById('q-subhint');
+
+      if (item.dir === 'formulaToName') {
+        dirBadge.textContent = 'Formula → Nome';
+        instrEl.textContent = 'Identifica il nome corretto della seguente formula chimica:';
+        promptEl.innerHTML = `<span class="chem-formula font-mono">${mol.formulaHTML}</span>`;
+        promptEl.className = 'text-4xl sm:text-5xl font-extrabold text-navy-900 tracking-tight py-2';
+        subhintEl.textContent = `Classe: ${mol.classe}`;
+      } else {
+        dirBadge.textContent = 'Nome → Formula';
+        instrEl.textContent = 'Identifica la formula chimica corrispondente a questo composto:';
+        promptEl.textContent = mol.nomeTradizionale;
+        promptEl.className = 'text-2xl sm:text-4xl font-extrabold text-navy-900 tracking-tight py-2';
+        subhintEl.textContent = mol.nomeIUPAC !== mol.nomeTradizionale ? `IUPAC / Stock: ${mol.nomeIUPAC}` : `Classe: ${mol.classe}`;
+      }
+
+      const mcArea = document.getElementById('multiple-choice-area');
+      const txtArea = document.getElementById('text-input-area');
+
+      if (state.answerMode === 'multiple') {
+        mcArea.classList.remove('hidden');
+        txtArea.classList.add('hidden');
+        renderMultipleChoiceOptions(mol, item.dir);
+      } else {
+        mcArea.classList.add('hidden');
+        txtArea.classList.remove('hidden');
+        const inputEl = document.getElementById('user-text-answer');
+        inputEl.value = '';
+        inputEl.disabled = false;
+        document.getElementById('submit-text-btn').disabled = false;
+        setTimeout(() => inputEl.focus(), 50);
+      }
+    }
+
+    function renderMultipleChoiceOptions(targetMol, dir) {
+      const sameClassPool = MOLECULE_DB.classes[targetMol.classe].filter(m => m.id !== targetMol.id);
+
+      // Seleziona distrattori intelligenti: preferisce molecole che iniziano con lo stesso elemento/simbolo
+      const prefix = targetMol.formula.replace(/[^A-Za-z]/g, '').slice(0, 2);
+      const similar = sameClassPool.filter(m => m.formula.startsWith(prefix));
+      const others = sameClassPool.filter(m => !m.formula.startsWith(prefix));
+
+      const distractors = [
+        ...shuffleArray(similar).slice(0, 2),
+        ...shuffleArray(others)
+      ].slice(0, 3);
+
+      const options = shuffleArray([targetMol, ...distractors]);
+      const container = document.getElementById('multiple-choice-area');
+      container.innerHTML = '';
+
+      options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.id = opt.id;
+        btn.className = 'mc-option-btn text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-blue-600 hover:bg-blue-50/40 bg-white transition-all flex items-center gap-3 group';
+
+        const letter = ['A', 'B', 'C', 'D'][idx];
+        if (dir === 'formulaToName') {
+          btn.innerHTML = `
+            <span class="w-8 h-8 rounded-xl bg-slate-100 group-hover:bg-blue-600 group-hover:text-white text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 transition">${letter}</span>
+            <div class="min-w-0">
+              <div class="font-bold text-sm sm:text-base text-navy-900 leading-snug">${opt.nomeTradizionale}</div>
+              ${opt.nomeIUPAC !== opt.nomeTradizionale ? `<div class="text-xs text-slate-500 mt-0.5 truncate">${opt.nomeIUPAC}</div>` : ''}
+            </div>
+          `;
+        } else {
+          btn.innerHTML = `
+            <span class="w-8 h-8 rounded-xl bg-slate-100 group-hover:bg-blue-600 group-hover:text-white text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 transition">${letter}</span>
+            <div class="chem-formula font-mono font-extrabold text-xl sm:text-2xl text-navy-900">${opt.formulaHTML}</div>
+          `;
+        }
+
+        btn.onclick = () => handleMultipleChoiceAnswer(opt, btn);
+        container.appendChild(btn);
+      });
+    }
+
+    function handleMultipleChoiceAnswer(selectedMol, clickedBtn) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const currentItem = state.questions[state.currentIndex];
+      const targetMol = currentItem.molecule;
+      const isCorrect = selectedMol.id === targetMol.id;
+
+      const allBtns = document.querySelectorAll('.mc-option-btn');
+      allBtns.forEach(btn => {
+        btn.disabled = true;
+        btn.classList.remove('hover:border-blue-600', 'hover:bg-blue-50/40');
+        if (btn.dataset.id === targetMol.id) {
+          btn.classList.remove('border-slate-200', 'bg-white');
+          btn.classList.add('border-emerald-600', 'bg-emerald-50', 'ring-2', 'ring-emerald-200');
+        } else if (btn === clickedBtn && !isCorrect) {
+          btn.classList.remove('border-slate-200', 'bg-white');
+          btn.classList.add('border-rose-500', 'bg-rose-50', 'animate-shake');
+        } else {
+          btn.classList.add('opacity-55');
+        }
+      });
+
+      const userGivenLabel = currentItem.dir === 'formulaToName'
+        ? selectedMol.nomeTradizionale
+        : selectedMol.formula;
+
+      recordResult(isCorrect, userGivenLabel, isCorrect ? null : selectedMol);
+    }
+
+    function submitTextAnswer() {
+      if (state.answered) return;
+      const inputEl = document.getElementById('user-text-answer');
+      const rawVal = inputEl.value.trim();
+      if (!rawVal) {
+        inputEl.focus();
+        return;
+      }
+
+      recordResult(isCorrect, rawVal, null);
+    }
+
+    function recordResult(isCorrect, userGiven, selectedOptionMol = null) {
+      const currentItem = state.questions[state.currentIndex];
+      const mol = currentItem.molecule;
+
+      if (isCorrect) {
+        state.correctCount++;
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        state.score += 100 + Math.min(state.streak * 10, 100);
+      } else {
+        state.streak = 0;
+      }
+
+      state.history.push({
+        molecule: mol,
+        dir: currentItem.dir,
+        isCorrect,
+        userGiven,
+        selectedOptionMol
+      });
+
+      updateLiveStats();
+      showFeedback(isCorrect, mol, userGiven, currentItem.dir, selectedOptionMol);
+    }
+
+    function getClassRuleExplanation(classe) {
+      const rules = {
+        Ossidi: 'Regola di formazione: si ottengono combinando l’ossigeno (generalmente con stato di ossidazione -2) con un metallo (ossidi basici, spesso anfoteri o doppi) oppure con un non metallo (ossidi acidi o anidridi, in cui l’elemento centrale ha numero di ossidazione positivo).',
+        Perossidi: 'Regola di formazione: contengono il gruppo perossidico (-O-O⁻ / O₂²⁻) con l’ossigeno in stato di ossidazione -1 (anziché -2), legato a idrogeno, metalli o gruppi ossidati, spesso in rapporti atomici non ridotti come M₂O₂ o MO₂.',
+        Idruri: 'Regola di formazione: composti binari o complessi dell’idrogeno. Negli idruri ionici/metallici l’idrogeno ha stato di ossidazione -1 (H⁻) legato a un metallo; nei composti covalenti o idracidi l’idrogeno ha generalmente stato +1 legato a non metalli o alogeni/calcogeni.',
+        Ossiacidi: 'Regola di formazione: acidi ternari (o derivati tio/perosso/poliacidi) di formula generale HₓEᵧOᵧ/z in cui un elemento centrale E (spesso un non metallo o metallo ad alto stato di ossidazione positivo) è legato a gruppi ossidrilici (-OH) e/o atomi di ossigeno terminali.'
+      };
+      return rules[classe] || 'Composto inorganico classificato per composizione e stati di ossidazione.';
+    }
+
+    function buildErrorComparisonText(mol, dir, userGiven, selectedOptionMol) {
+      if (selectedOptionMol) {
+        const diffPart = dir === 'formulaToName'
+          ? `Hai scelto <strong>${selectedOptionMol.nomeTradizionale}</strong> (IUPAC: <em>${selectedOptionMol.nomeIUPAC}</em>), che corrisponde alla formula <span class="chem-formula font-mono font-bold">${selectedOptionMol.formulaHTML}</span> (${selectedOptionMol.info}).`
+          : `Hai scelto la formula <span class="chem-formula font-mono font-bold">${selectedOptionMol.formulaHTML}</span>, che corrisponde a <strong>${selectedOptionMol.nomeTradizionale}</strong> (IUPAC: <em>${selectedOptionMol.nomeIUPAC}</em>; ${selectedOptionMol.info}).`;
+        return `<p class="text-rose-950 bg-rose-100/70 border border-rose-200 rounded-xl p-2.5"><span class="font-bold">Confronto con la tua scelta:</span> ${diffPart} Controlla bene i pedici, i suffissi (-oso/-ico) o i prefissi stechiometrici/stati di ossidazione.</p>`;
+      }
+      return `<p class="text-rose-950 bg-rose-100/70 border border-rose-200 rounded-xl p-2.5"><span class="font-bold">La tua risposta:</span> «${userGiven}». Confronta i pedici della formula o il numero di ossidazione indicato dal nome tradizionale/IUPAC con la soluzione corretta qui sotto.</p>`;
+    }
+
+    function showFeedback(isCorrect, mol, userGiven, dir = 'formulaToName', selectedOptionMol = null) {
+      const fbBox = document.getElementById('feedback-box');
+      const fbIcon = document.getElementById('feedback-icon');
+      const fbTitle = document.getElementById('feedback-title');
+      const fbDetails = document.getElementById('feedback-details');
+      const nextBtn = document.getElementById('next-question-btn');
+
+      fbBox.classList.remove('hidden', 'bg-emerald-50/90', 'border-emerald-300', 'bg-rose-50/90', 'border-rose-300');
+
+      if (isCorrect) {
+        fbBox.classList.add('bg-emerald-50/90', 'border-emerald-300');
+        fbIcon.className = 'w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 font-bold text-sm mt-0.5';
+        fbIcon.textContent = '✓';
+        fbTitle.className = 'font-extrabold text-base text-emerald-900';
+        fbTitle.textContent = state.streak >= 3 ? `Eccellente! Serie di ${state.streak} risposte corrette!` : 'Risposta corretta!';
+
+        fbDetails.innerHTML = `
+          <p><span class="font-semibold">Formula corretta:</span> <span class="chem-formula font-mono font-bold text-navy-900">${mol.formulaHTML}</span> &bull; <span class="font-semibold">Classe:</span> ${mol.classe}</p>
+          <p><span class="font-semibold">Nome tradizionale:</span> ${mol.nomeTradizionale}</p>
+          <p><span class="font-semibold">Nome IUPAC / Stock:</span> ${mol.nomeIUPAC}</p>
+          <p class="text-xs text-slate-600 pt-0.5"><span class="font-semibold">Stati di ossidazione / Dettagli:</span> ${mol.info}</p>
+        `;
+      } else {
+        fbBox.classList.add('bg-rose-50/90', 'border-rose-300');
+        fbIcon.className = 'w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center shrink-0 font-bold text-sm mt-0.5';
+        fbIcon.textContent = '✕';
+        fbTitle.className = 'font-extrabold text-base text-rose-900';
+        fbTitle.textContent = 'Risposta errata — Ecco la spiegazione completa:';
+
+        const comparisonBlock = buildErrorComparisonText(mol, dir, userGiven, selectedOptionMol);
+        const classRule = getClassRuleExplanation(mol.classe);
+
+        fbDetails.innerHTML = `
+          ${comparisonBlock}
+          <div class="bg-white/85 border border-rose-200/90 rounded-xl p-3 space-y-1.5 mt-2">
+            <p class="font-bold text-navy-900">Soluzione corretta:</p>
+            <p><span class="font-semibold">Formula:</span> <span class="chem-formula font-mono font-extrabold text-lg text-blue-900">${mol.formulaHTML}</span> <span class="ml-2 px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeThemes[mol.classe]}">${mol.classe}</span></p>
+            <p><span class="font-semibold">Nomenclatura tradizionale:</span> <span class="font-semibold text-navy-900">${mol.nomeTradizionale}</span></p>
+            <p><span class="font-semibold">Nomenclatura IUPAC / Stock:</span> <span class="font-semibold text-navy-900">${mol.nomeIUPAC}</span></p>
+            <p><span class="font-semibold">Stati di ossidazione e struttura:</span> ${mol.info}</p>
+            <p class="text-xs text-slate-600 pt-1 border-t border-slate-200/80">${classRule}</p>
+          </div>
+        `;
+      }
+
+      const isLast = state.currentIndex >= state.questions.length - 1;
+      nextBtn.querySelector('span').textContent = isLast ? 'Vedi Riepilogo Finale' : 'Prossima Domanda';
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex++;
+        updateLiveStats();
+        renderCurrentQuestion();
+      } else {
+        showSummary();
+      }
+    }
+
+    function showSummary() {
+      document.getElementById('game-panel').classList.add('hidden');
+      document.getElementById('summary-panel').classList.remove('hidden');
+
+      const total = state.questions.length;
+      const accuracy = Math.round((state.correctCount / total) * 100);
+
+      document.getElementById('sum-score').textContent = state.score;
+      document.getElementById('sum-correct').textContent = `${state.correctCount} / ${total}`;
+      document.getElementById('sum-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('sum-streak').textContent = `${state.bestStreak} 🔥`;
+
+      let msg = 'Buon lavoro! Continua ad allenarti per padroneggiare tutte le 1000 molecole.';
+      if (accuracy >= 90) msg = 'Straordinario! Padronanza chimica da vero esperto di laboratorio.';
+      else if (accuracy >= 70) msg = 'Ottimo risultato! Hai una solida base sulla nomenclatura inorganica.';
+      document.getElementById('summary-subtitle').textContent = msg;
+
+      const histContainer = document.getElementById('summary-history');
+      histContainer.innerHTML = state.history.map((h, i) => `
+        <div class="p-3 rounded-xl border ${h.isCorrect ? 'bg-emerald-50/50 border-emerald-200' : 'bg-rose-50/50 border-rose-200'} flex items-center justify-between gap-3 text-xs">
+          <div class="space-y-0.5">
+            <div class="font-bold text-navy-900">
+              ${i + 1}. <span class="chem-formula font-mono">${h.molecule.formulaHTML}</span> — ${h.molecule.nomeTradizionale}
+            </div>
+            <div class="text-slate-500">${h.molecule.nomeIUPAC} (${h.molecule.classe})</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full font-bold shrink-0 ${h.isCorrect ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+            ${h.isCorrect ? '✓ Corretta' : '✕ Errata'}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // ARCHIVIO 1000 MOLECOLE (RICERCA + PAGINAZIONE)
+    // =========================================================================
+    function setArchiveClass(cls) {
+      state.archiveClass = cls;
+      state.archivePage = 1;
+
+      ['Tutte', 'Ossidi', 'Perossidi', 'Idruri', 'Ossiacidi'].forEach(c => {
+        const btn = document.getElementById(`arch-btn-${c}`);
+        if (c === cls) {
+          btn.className = 'arch-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-navy-900 text-white shadow-sm';
+        } else {
+          btn.className = 'arch-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+        }
+      });
+
+      renderArchive();
+    }
+
+    function changeArchivePage(delta) {
+      state.archivePage += delta;
+      renderArchive();
+    }
+
+    function renderArchive() {
+      const query = normalizeText(document.getElementById('archive-search').value || '');
+      const baseList = state.archiveClass === 'Tutte'
+        ? MOLECULE_DB.all
+        : MOLECULE_DB.classes[state.archiveClass];
+
+      const filtered = query
+        ? baseList.filter(m =>
+            normalizeText(m.formula).includes(query) ||
+            normalizeText(m.nomeTradizionale).includes(query) ||
+            normalizeText(m.nomeIUPAC).includes(query) ||
+            normalizeText(m.info).includes(query)
+          )
+        : baseList;
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / state.archivePerPage));
+      if (state.archivePage > totalPages) state.archivePage = totalPages;
+      if (state.archivePage < 1) state.archivePage = 1;
+
+      const startIdx = (state.archivePage - 1) * state.archivePerPage;
+      const slice = filtered.slice(startIdx, startIdx + state.archivePerPage);
+
+      document.getElementById('archive-showing-count').textContent = filtered.length;
+      document.getElementById('arch-page-info').textContent = `Pagina ${state.archivePage} di ${totalPages}`;
+      document.getElementById('arch-prev-btn').disabled = state.archivePage <= 1;
+      document.getElementById('arch-next-btn').disabled = state.archivePage >= totalPages;
+
+      const tbody = document.getElementById('archive-tbody');
+      if (slice.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500 text-sm">Nessuna molecola trovata per questa ricerca.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = slice.map((m, idx) => `
+        <tr class="hover:bg-slate-50/90 transition">
+          <td class="py-3 px-4 font-mono text-xs text-slate-400">${startIdx + idx + 1}</td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeThemes[m.classe]}">${m.classe}</span>
+          </td>
+          <td class="py-3 px-4 chem-formula font-mono font-bold text-base text-navy-900">${m.formulaHTML}</td>
+          <td class="py-3 px-4 font-semibold text-slate-900">${m.nomeTradizionale}</td>
+          <td class="py-3 px-4 text-slate-700">${m.nomeIUPAC}</td>
+          <td class="py-3 px-4 text-xs text-slate-500">${m.info}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // ESPORTAZIONE FILE SEPARATI (index.html, style.css, app.js)
+    // =========================================================================
+    function downloadSeparateFile(type) {
+      let content = '';
+      let filename = '';
+      let mime = 'text/plain;charset=utf-8';
+
+      const cssContent = document.getElementById('custom-styles').textContent.trim();
+      const jsContent = document.getElementById('app-script').textContent.trim();
+
+      if (type === 'css') {
+        content = `/* ChemLab 1000 - Foglio di stile personalizzato */\n${cssContent}\n`;
+        filename = 'style.css';
+        mime = 'text/css;charset=utf-8';
+      } else if (type === 'js') {
+        content = `/* ChemLab 1000 - Database 1000 Molecole (250x4) & Motore Gioco */\n${jsContent}\n`;
+        filename = 'app.js';
+        mime = 'application/javascript;charset=utf-8';
+      } else if (type === 'html') {
+        const clone = document.documentElement.cloneNode(true);
+        const styleTag = clone.querySelector('#custom-styles');
+        if (styleTag) {
+          const link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = 'style.css';
+          styleTag.replaceWith(link);
+        }
+        const scriptTag = clone.querySelector('#app-script');
+        if (scriptTag) {
+          const extScript = document.createElement('script');
+          extScript.src = 'app.js';
+          scriptTag.replaceWith(extScript);
+        }
+        content = '<!DOCTYPE html>\n' + clone.outerHTML;
+        filename = 'index.html';
+        mime = 'text/html;charset=utf-8';
+      } else {
+        content = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        filename = 'chemlab-1000-completo.html';
+        mime = 'text/html;charset=utf-8';
+      }
+
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      const toast = document.getElementById('download-toast');
+      toast.textContent = `Download di "${filename}" avviato con successo!`;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+  </script>
+</body>
+</html>
